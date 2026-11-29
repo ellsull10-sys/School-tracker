@@ -1568,8 +1568,8 @@
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 80vh; text-align:center;">
       <div class="app-card cascade-item d-1" style="padding: 28px 24px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px;">
         <h1 style="font-size: 28px; margin-bottom: 4px;">Smart Setup</h1>
-        <p style="color: var(--text-secondary); font-weight: 500; margin-top: 0; margin-bottom: 12px;">Upload a screenshot of your timetable to automatically build your subjects and dashboard.</p>
-        <input type="file" id="ob-tt-upload" accept="image/*" style="display:none;" onchange="handleTimetableImage(event, 'ob')">
+        <p style="color: var(--text-secondary); font-weight: 500; margin-top: 0; margin-bottom: 12px;">Upload a timetable image or PDF to automatically build your subjects and dashboard.</p>
+        <input type="file" id="ob-tt-upload" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="handleTimetableImage(event, 'ob')">
         <button id="ob-scan-btn" class="add-btn full-w-input" style="padding: 16px; margin-top: 8px; font-size: 16px; display: flex; justify-content: center; align-items: center; gap: 8px;" onclick="$('ob-tt-upload').click()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           Scan Timetable
@@ -2098,6 +2098,18 @@
          </select>
        </div>
        <div>
+         <label for="tt-cycle-start-date" style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; display: block;">Monday for the selected week</label>
+         <input type="date" id="tt-cycle-start-date" class="full-w-input" onchange="changeTtCycleStartDate(this.value)">
+       </div>
+       <div id="tt-cycle-week-control">
+         <label for="tt-week-parity" style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; display: block;">Week on that Monday</label>
+         <select id="tt-week-parity" class="full-w-input" onchange="changeTtWeekParity(parseInt(this.value))">
+            <option value="0">Week 1</option>
+            <option value="1">Week 2</option>
+         </select>
+         <p style="font-size:12px; color:var(--text-secondary); margin:6px 0 0; line-height:1.4;">Select the Monday for the current or starting week and whether it is Week 1 or Week 2. Today's cycle day is calculated automatically.</p>
+       </div>
+       <div>
          <label style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; display: block;">Sessions Per Day</label>
          <select id="tt-period-count" class="full-w-input" onchange="renderTtEditorGrid()">
             <option value="8" selected>8 Sessions</option>
@@ -2245,8 +2257,8 @@
 
     <h3 class="cascade-item d-8">Timetable Scanner</h3>
     <div class="app-card setting-row cascade-item d-9">
-      <p style="font-size:14px; color:var(--text-secondary); margin-top:0; margin-bottom:12px; line-height:1.4;">Upload a screenshot of your 10-day Simon timetable grid or manually configure it.</p>
-      <input type="file" id="tt-upload" accept="image/*" style="display:none;" onchange="handleTimetableImage(event, 'settings')">
+      <p style="font-size:14px; color:var(--text-secondary); margin-top:0; margin-bottom:12px; line-height:1.4;">Upload an image or PDF of your timetable, or configure it manually.</p>
+      <input type="file" id="tt-upload" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="handleTimetableImage(event, 'settings')">
       <button id="scan-tt-btn" class="add-btn" style="width:100%; padding:12px; display:flex; justify-content:center; align-items:center; gap:8px;" onclick="$('tt-upload').click()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg> Scan Timetable</button>
       <div id="settings-ocr-progress" class="ocr-progress" aria-live="polite"><div class="ocr-progress-track"><div class="ocr-progress-fill"></div></div><div class="ocr-progress-status">Preparing scan...</div></div>
       <button class="add-btn btn-grey" style="width:100%; padding:12px; margin-top:8px; display:flex; justify-content:center; align-items:center; gap:8px;" onclick="openTtEditor('settings')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Edit Timetable Manually</button>
@@ -5384,7 +5396,7 @@
     const codeMap = [
       { tag: 'CG', name: 'Community Group' }, { tag: 'WEL', name: 'Wellbeing' }, { tag: 'ESE', name: 'English' }, { tag: 'ENG', name: 'English' },
       { tag: 'LTL', name: 'Learning to Learn' }, { tag: 'MAT', name: 'Mathematics' }, { tag: 'MTH', name: 'Mathematics' }, { tag: 'NUM', name: 'Numeracy' },
-      { tag: 'SCH', name: 'Chemistry' }, { tag: 'SPH', name: 'Physics' }, { tag: 'SBI', name: 'Biology' }, { tag: 'SAQ', name: 'Aquatic Science' },
+      { tag: 'SCH', name: 'Chemistry' }, { tag: 'CHE', name: 'Chemistry' }, { tag: 'SPH', name: 'Physics' }, { tag: 'PHY', name: 'Physics' }, { tag: 'SMA', name: 'Specialist Mathematics' }, { tag: 'SBI', name: 'Biology' }, { tag: 'SAQ', name: 'Aquatic Science' },
       { tag: 'PSY', name: 'Psychology' }, { tag: 'SCI', name: 'Science' }, { tag: 'OUT', name: 'Outdoor Education' }, { tag: 'HPE', name: 'Health & Physical Education (HPE)' },
       { tag: 'REC', name: 'Recreational Pursuits' }, { tag: 'SPS', name: 'Sport Science' }, { tag: 'COA', name: 'Coaching & Leadership' }, { tag: 'GLH', name: 'Global Health' },
       { tag: 'DTR', name: 'Woodwork' }, { tag: 'TEX', name: 'Textiles' }, { tag: 'FOT', name: 'Food Technology' }, { tag: 'DIT', name: 'Digital Technology' },
@@ -5407,7 +5419,7 @@
     }
 
     let ttCycleLength = parseInt(localStorage.getItem('org_tt_cycle_length')) || 10;
-    let ttWeekParity = parseInt(localStorage.getItem('org_tt_week_parity')) || 0;
+    let ttWeekParity = Number(localStorage.getItem('org_tt_week_parity')) === 1 ? 1 : 0;
     function normalizeCycleStartDate(value) {
       if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
       const [year, month, day] = value.split('-').map(Number);
@@ -5621,9 +5633,42 @@
     function changeTtCycleLength(newLen) {
       pSnd('tick');
       ttCycleLength = newLen;
+      if (ttCycleLength === 5) {
+        ttWeekParity = 0;
+        safeStorage.set('org_tt_week_parity', ttWeekParity);
+      }
       safeStorage.set('org_tt_cycle_length', ttCycleLength);
       if (currentEditDayIdx >= ttCycleLength) currentEditDayIdx = 0;
+      const weekControl = $('tt-cycle-week-control');
+      if (weekControl) weekControl.style.display = ttCycleLength === 10 ? '' : 'none';
+      if ($('tt-week-parity')) $('tt-week-parity').value = String(ttWeekParity);
       renderTtEditorGrid();
+    }
+
+    function changeTtCycleStartDate(value) {
+      const normalized = normalizeCycleStartDate(value);
+      if (!normalized) {
+        $('tt-cycle-start-date').value = ttCycleStartDate;
+        showToast('Choose a valid Monday for the timetable week.');
+        return;
+      }
+      const [year, month, day] = normalized.split('-').map(Number);
+      if (new Date(year, month - 1, day).getDay() !== 1) {
+        $('tt-cycle-start-date').value = ttCycleStartDate;
+        showToast('Choose a Monday to align the timetable week.');
+        return;
+      }
+      ttCycleStartDate = normalized;
+      safeStorage.set('org_tt_cycle_start_date', ttCycleStartDate);
+      queueCloudWrite();
+      if ($('home-screen')?.classList.contains('active')) renderHome(false);
+    }
+
+    function changeTtWeekParity(value) {
+      ttWeekParity = Number(value) === 1 ? 1 : 0;
+      safeStorage.set('org_tt_week_parity', ttWeekParity);
+      queueCloudWrite();
+      if ($('home-screen')?.classList.contains('active')) renderHome(false);
     }
 
     function openTtEditor(sourceType) {
@@ -5635,6 +5680,9 @@
       const pCount = 8;
       
       $('tt-cycle-type').value = ttCycleLength.toString();
+      $('tt-cycle-start-date').value = ttCycleStartDate;
+      $('tt-week-parity').value = String(ttWeekParity);
+      $('tt-cycle-week-control').style.display = ttCycleLength === 10 ? '' : 'none';
       $('tt-period-count').value = pCount.toString();
       currentEditDayIdx = 0;
       
@@ -5785,6 +5833,7 @@
       safeStorage.set('org_ttcyc', ttCyc);
       safeStorage.set('org_tt_cycle_length', ttCycleLength);
       safeStorage.set('org_tt_cycle_start_date', ttCycleStartDate);
+      safeStorage.set('org_tt_week_parity', ttWeekParity);
       queueCloudWrite();
       
       const activeDays = getCycleDayIndices(ttCycleLength);
@@ -6107,6 +6156,127 @@
       };
     }
 
+    function parseTimetablePositionedItems(rawItems, requestedDays) {
+      const words = (rawItems || []).map(item => {
+        const text = String(item.text || item.str || '').trim();
+        const x = Number(item.x);
+        const y = Number(item.y);
+        if (!text || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+        const height = Math.max(1, Number(item.height) || 10);
+        return {
+          text,
+          x,
+          y,
+          width: Math.max(0, Number(item.width) || text.length * height * 0.45),
+          height
+        };
+      }).filter(Boolean);
+      if (!words.length) throw new Error('The PDF contains no readable text.');
+
+      const lineTolerance = Math.max(2, medianValue(words.map(word => word.height)) * 0.45);
+      const lines = clusterOcrAxis(words, 'y', lineTolerance);
+      const weekdayIndices = { MON: 0, TUE: 1, WED: 2, THU: 3, FRI: 4 };
+      const dayRows = [];
+      lines.forEach(line => {
+        const lineText = line.items.slice().sort((a, b) => a.x - b.x).map(item => item.text).join(' ');
+        const match = lineText.match(/\b(MON|TUE|WED|THU|FRI)\s*W?\s*([12])\b/i);
+        if (!match) return;
+        const week = Number(match[2]);
+        dayRows.push({
+          index: (week - 1) * 5 + weekdayIndices[match[1].toUpperCase()],
+          week,
+          y: line.center
+        });
+      });
+      if (dayRows.length < 4) throw new Error('Could not find enough labelled timetable days in the PDF.');
+
+      const subjectItems = [];
+      lines.forEach(line => {
+        const lineItems = line.items.slice().sort((a, b) => a.x - b.x);
+        for (let index = 0; index < lineItems.length; index++) {
+          const item = lineItems[index];
+          const directTokens = item.text.split(/\s+/);
+          let subject = directTokens.map(extractTimetableSubject).find(Boolean) || '';
+          let endIndex = index;
+          if (!subject) {
+            let combined = '';
+            for (let end = index; end < Math.min(lineItems.length, index + 3); end++) {
+              if (end > index) {
+                const previous = lineItems[end - 1];
+                const gap = lineItems[end].x - (previous.x + previous.width);
+                if (gap > Math.max(4, previous.height * 1.5)) break;
+              }
+              combined += lineItems[end].text.replace(/\s+/g, '');
+              subject = extractTimetableSubject(combined);
+              if (subject) {
+                endIndex = end;
+                break;
+              }
+            }
+          }
+          if (!subject) continue;
+          subjectItems.push({ subject, x: item.x, y: line.center, height: item.height });
+          index = endIndex;
+        }
+      });
+      if (subjectItems.length < 8) throw new Error('Could not recognize enough timetable subject codes in the PDF.');
+
+      const headerCandidates = lines.map(line => {
+        const anchors = new Map();
+        line.items.forEach(item => {
+          const label = item.text.trim();
+          if (/^[1-8]$/.test(label) && !anchors.has(Number(label))) anchors.set(Number(label), item.x);
+        });
+        return Array.from(anchors.entries())
+          .sort((a, b) => a[0] - b[0])
+          .map(entry => ({ label: entry[0], x: entry[1] }));
+      }).filter(anchors => anchors.length >= 4).sort((a, b) => b.length - a.length);
+
+      let periodAnchors = headerCandidates.length
+        ? headerCandidates[0].sort((a, b) => a.x - b.x).map(anchor => anchor.x)
+        : clusterOcrAxis(subjectItems, 'x', Math.max(4, medianValue(subjectItems.map(item => item.height)) * 3))
+          .map(group => group.center);
+      periodAnchors = periodAnchors.slice(0, 8);
+      if (!periodAnchors.length) throw new Error('Could not identify timetable session columns in the PDF.');
+
+      const sortedDayRows = dayRows.slice().sort((a, b) => a.y - b.y);
+      const dayGaps = sortedDayRows.slice(1)
+        .map((row, index) => Math.abs(row.y - sortedDayRows[index].y));
+      const maxDayDistance = dayGaps.length ? Math.max(8, medianValue(dayGaps) * 0.7) : Infinity;
+      const cycleLength = dayRows.some(row => row.week === 2) || requestedDays === 10 ? 10 : 5;
+      const periodCount = periodAnchors.length;
+      const timetable = {};
+      for (let day = 0; day < cycleLength; day++) timetable[day] = Array(periodCount).fill('');
+
+      const closestIndex = (value, positions) => {
+        let closest = 0;
+        positions.forEach((position, index) => {
+          if (Math.abs(position - value) < Math.abs(positions[closest] - value)) closest = index;
+        });
+        return closest;
+      };
+      subjectItems.forEach(item => {
+        let dayRow = dayRows[0];
+        dayRows.forEach(row => {
+          if (Math.abs(row.y - item.y) < Math.abs(dayRow.y - item.y)) dayRow = row;
+        });
+        if (Math.abs(dayRow.y - item.y) > maxDayDistance) return;
+        const period = closestIndex(item.x, periodAnchors);
+        if (!timetable[dayRow.index][period]) timetable[dayRow.index][period] = item.subject;
+      });
+
+      const filledCount = Object.values(timetable).flat().filter(Boolean).length;
+      if (filledCount < 8) throw new Error('Could not map enough timetable entries to labelled days in the PDF.');
+      return {
+        timetable,
+        cycleLength,
+        periodCount,
+        detectedCount: subjectItems.length,
+        filledCount,
+        cycleStartDate: ''
+      };
+    }
+
     function createTimetableOcrVariants(image) {
       const canvas = document.createElement('canvas');
       canvas.width = image.width;
@@ -6157,6 +6327,74 @@
       });
     }
 
+    async function extractTimetablePdf(file, updateProgress) {
+      const pdfjsLib = await window.loadAppLibrary('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'pdfjsLib');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      try {
+        if (!pdf.numPages) throw new Error('The PDF has no pages.');
+        const page = await pdf.getPage(1);
+        const textContent = await page.getTextContent();
+        const textItems = textContent.items.map(item => {
+          const transform = item.transform || [];
+          const height = Math.abs(Number(item.height) || Number(transform[3]) || 10);
+          return {
+            text: item.str,
+            x: Number(transform[4]),
+            y: Number(transform[5]) + height / 2,
+            width: Number(item.width) || 0,
+            height
+          };
+        });
+        try {
+          updateProgress(30, 'Reading PDF text...');
+          return parseTimetablePositionedItems(textItems, ttCycleLength);
+        } catch (textError) {
+          console.warn('PDF text parsing failed; trying OCR on the first page.', textError);
+          updateProgress(15, 'Preparing PDF scan...');
+          const viewport = page.getViewport({ scale: 2 });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          const context = canvas.getContext('2d');
+          if (!context) throw new Error('Could not render the PDF page for scanning.');
+          await page.render({ canvasContext: context, viewport }).promise;
+
+          const tesseract = await window.loadAppLibrary('https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js', 'Tesseract');
+          const worker = await tesseract.createWorker('eng', 1, {
+            logger: message => {
+              if (message.status === 'recognizing text') {
+                updateProgress(25 + (Number(message.progress) || 0) * 65, 'Reading PDF scan...');
+              }
+            }
+          });
+          try {
+            const result = await worker.recognize(canvas);
+            const ocrItems = (result.data.words || []).map(word => ({
+              text: word.text,
+              x: (word.bbox.x0 + word.bbox.x1) / 2,
+              y: (word.bbox.y0 + word.bbox.y1) / 2,
+              width: word.bbox.x1 - word.bbox.x0,
+              height: word.bbox.y1 - word.bbox.y0
+            }));
+            return parseTimetablePositionedItems(ocrItems, ttCycleLength);
+          } finally {
+            try {
+              await worker.terminate();
+            } catch (err) {
+              console.error('PDF OCR worker cleanup error:', err);
+            }
+          }
+        }
+      } finally {
+        try {
+          await pdf.destroy();
+        } catch (err) {
+          console.error('PDF cleanup error:', err);
+        }
+      }
+    }
+
     async function handleTimetableImage(event, source) {
       const file = event.target.files[0];
       if (!file) return;
@@ -6173,42 +6411,48 @@
       progress?.classList.add('visible');
       updateProgress(0, 'Preparing scan...');
       const origText = btn.innerHTML;
-      btn.innerHTML = 'Reading Timetable (OCR)...';
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      btn.innerHTML = isPdf ? 'Reading Timetable (PDF)...' : 'Reading Timetable (OCR)...';
       btn.style.opacity = '0.7';
       btn.style.pointerEvents = 'none';
 
       let worker = null;
       try {
-        const image = await prepareTimetableImage(file);
-        const imageVariants = createTimetableOcrVariants(image);
-        const totalPasses = imageVariants.length * 2;
-        let completedPasses = 0;
-        const tesseract = await window.loadAppLibrary('https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js', 'Tesseract');
-        worker = await tesseract.createWorker('eng', 1, {
-          logger: message => {
-            const passProgress = Number(message.progress) || 0;
-            const overall = ((completedPasses + passProgress) / totalPasses) * 100;
-            updateProgress(overall, message.status === 'recognizing text' ? 'Reading timetable...' : 'Preparing OCR...');
-          }
-        });
         let parsed = null;
-        let parseError = null;
-        for (const imageVariant of imageVariants) {
-          for (const pageSegMode of ['6', '11']) {
-            await worker.setParameters({ tessedit_pageseg_mode: pageSegMode });
-            const ret = await worker.recognize(imageVariant, {}, { blocks: true });
-            completedPasses++;
-            updateProgress((completedPasses / totalPasses) * 100, 'Checking layout...');
-            try {
-              const candidate = parseTimetableOcr(ret.data, ttCycleLength);
-              if (!parsed || candidate.filledCount > parsed.filledCount ||
-                  (candidate.filledCount === parsed.filledCount && candidate.detectedCount > parsed.detectedCount)) parsed = candidate;
-            } catch (err) {
-              parseError = err;
+        if (isPdf) {
+          parsed = await extractTimetablePdf(file, updateProgress);
+        } else {
+          const image = await prepareTimetableImage(file);
+          const imageVariants = createTimetableOcrVariants(image);
+          const totalPasses = imageVariants.length * 2;
+          let completedPasses = 0;
+          const tesseract = await window.loadAppLibrary('https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js', 'Tesseract');
+          worker = await tesseract.createWorker('eng', 1, {
+            logger: message => {
+              const passProgress = Number(message.progress) || 0;
+              const overall = ((completedPasses + passProgress) / totalPasses) * 100;
+              updateProgress(overall, message.status === 'recognizing text' ? 'Reading timetable...' : 'Preparing OCR...');
+            }
+          });
+          let parseError = null;
+          for (const imageVariant of imageVariants) {
+            for (const pageSegMode of ['6', '11']) {
+              await worker.setParameters({ tessedit_pageseg_mode: pageSegMode });
+              const ret = await worker.recognize(imageVariant, {}, { blocks: true });
+              completedPasses++;
+              updateProgress((completedPasses / totalPasses) * 100, 'Checking layout...');
+              try {
+                const candidate = parseTimetableOcr(ret.data, ttCycleLength);
+                if (!parsed || candidate.filledCount > parsed.filledCount ||
+                    (candidate.filledCount === parsed.filledCount && candidate.detectedCount > parsed.detectedCount)) parsed = candidate;
+              } catch (err) {
+                parseError = err;
+              }
             }
           }
+          if (!parsed) throw parseError || new Error('OCR could not parse a timetable layout.');
         }
-        if (!parsed) throw parseError || new Error('OCR could not parse a timetable layout.');
+        if (!parsed) throw new Error('Could not parse a timetable layout.');
         ttCycleLength = parsed.cycleLength;
         ttCyc = parsed.timetable;
         if (parsed.cycleStartDate) ttCycleStartDate = parsed.cycleStartDate;
@@ -6223,13 +6467,13 @@
         btn.innerHTML = 'Schedule Parsed!';
         btn.style.background = 'var(--success)';
         btn.style.color = '#FFF';
-        showToast(`Found ${parsed.detectedCount} timetable entries. Cycle starts Monday ${ttCycleStartDate}. Review and adjust them below.`);
+        showToast(`Found ${parsed.detectedCount} timetable entries. Review them below and set the Monday/week alignment.`);
       } catch (err) {
-        console.error("OCR Parse Error: ", err);
+        console.error("Timetable Parse Error: ", err);
         pSnd('tick');
         await showModalDialog({
           title: "Timetable Scan",
-          message: "Could not recognize enough timetable subject codes to fill the schedule. You can review the existing timetable or enter it manually in the editor."
+          message: "Could not read enough labelled timetable entries. Check that the PDF or image shows the day labels and subject codes, or enter the timetable manually."
         });
       } finally {
         if (worker) {
