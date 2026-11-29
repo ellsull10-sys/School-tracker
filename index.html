@@ -25,14 +25,6 @@
     };
   </script>
   
-  <!-- Spotify Web Playback SDK -->
-<script src="https://sdk.scdn.co/spotify-player.js"></script>
-
-<!-- Optical Character Recognition Engine -->
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
@@ -50,7 +42,7 @@
       --text-primary: #181815;
       --text-secondary: #6C7771;
       --accent: #181815;
-      --accent-grad: linear-gradient(135deg, #272722, #121210);
+      --accent-grad: linear-gradient(135deg, #475569, #0F172A);
       --rich-blue: linear-gradient(135deg, #2B2B26, #141412);
       --warning: #F59E0B;
       --critical: #EF4444;
@@ -91,7 +83,7 @@
         --text-primary: #F4F7F5;
         --text-secondary: #98A59E;
         --accent: #E2ECE6;
-        --accent-grad: linear-gradient(135deg, #343C38, #1F2422);
+        --accent-grad: linear-gradient(135deg, #475569, #0F172A);
         --pastel-amber-bg: rgba(251, 191, 36, 0.16);
         --pastel-amber-ink: #FCD34D;
         --pastel-blue-bg: rgba(56, 189, 248, 0.16);
@@ -180,6 +172,7 @@
     .auth-panel input { display: block; width: 100%; }
     .auth-view[hidden] { display: none; }
     .auth-submit { width: 100%; min-height: 48px; margin-top: 16px; border-radius: 999px !important; }
+    #login-btn { background: linear-gradient(135deg, #475569, #0F172A) !important; color: #FFFFFF !important; }
     .auth-panel label.auth-remember { display: flex; flex-direction: row; align-items: center; gap: 8px; width: max-content; margin: 12px 0 0; font-size: 13px; font-weight: 500; text-transform: none; cursor: pointer; }
     .auth-panel .auth-remember input { width: 16px; height: 16px; margin: 0; flex: 0 0 16px; accent-color: var(--accent); }
     .auth-forgot { display: block; margin: 7px 0 0 auto; padding: 4px 0; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
@@ -216,6 +209,8 @@
     #onboarding-screen.active { display: flex; min-height: 100vh; align-items: center; justify-content: center; }
     #onboarding-screen.active > div { width: 100%; min-height: calc(100vh - 126px) !important; justify-content: center; }
     #onboarding-screen.active .app-card { margin-left: auto; margin-right: auto; }
+    #onboarding-screen button.add-btn { background: var(--accent-grad) !important; color: #FFFFFF !important; }
+    #onboarding-tt-screen button.add-btn { background: var(--accent-grad) !important; color: #FFFFFF !important; }
 
     #rotate-lock { display: none; position: fixed; inset: 0; z-index: 100000; background: rgba(17, 20, 19, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #FFFFFF; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; font-weight: 700; font-size: 20px; line-height: 1.35; }
     @media screen and (orientation: landscape) and (max-height: 600px) and (hover: none) and (pointer: coarse) {
@@ -263,6 +258,18 @@
 
     /* --- REFERENCE HEADER & TOP BAR --- */
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; width: 100%; gap: 12px; }
+    #notif-dropdown {
+      --notification-dropdown-top: max(96px, calc(env(safe-area-inset-top) + 76px));
+      position: fixed;
+      top: var(--notification-dropdown-top);
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: min(360px, calc(100vw - 32px));
+      max-height: min(340px, calc(100dvh - var(--notification-dropdown-top) - 24px));
+      overflow-y: auto;
+      z-index: 500;
+    }
     .header-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; width: 100%; }
     h1 { font-size: clamp(26px, 5vw, 34px); font-weight: 800; margin: 0; color: var(--text-primary); }
     #home-screen .top-bar h1 { color: var(--text-primary) !important; font-weight: 800 !important; }
@@ -303,6 +310,7 @@
       border: 1px solid var(--card-border) !important;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
     }
+    #settings-login-btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none !important; }
     #home-screen .top-bar .icon-btn.btn-grey {
       background: var(--card-bg) !important;
       border: 1px solid var(--card-border) !important;
@@ -521,6 +529,8 @@
     .weather-condition { margin-top: 4px; font-size: 12px; font-weight: 700; opacity: 0.9; }
     .weather-place { margin-top: 8px; font-size: 11px; font-weight: 700; }
     .weather-subtle { font-size: 10px; opacity: 0.7; font-weight: 500; display: block; }
+    .weather-location-action { margin-top: 6px; padding: 4px 8px; border: 1px solid rgba(255,255,255,0.55); border-radius: 999px; background: rgba(255,255,255,0.14); color: inherit; font-family: inherit; font-size: 10px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+    .weather-location-action:disabled { opacity: 0.6; cursor: wait; }
     .weather-bom { display: inline-flex; align-items: center; margin-top: 7px; padding: 4px 9px; border-radius: 999px; color: #0f172a; background: rgba(255,255,255,0.9); font-size: 10px; font-weight: 800; text-decoration: none; }
     .weather-art { width: 74px; height: 60px; flex: 0 0 74px; }
     #home-weather-card::after {
@@ -580,8 +590,11 @@
     .current-hw-card.due-today * {
       color: #FFFFFF !important;
     }
-    .current-hw-card.due-soon { background: var(--pastel-amber-bg); border-color: rgba(120, 75, 0, 0.12); }
-    .current-hw-card.normal { background: var(--card-bg); }
+    .current-hw-card.due-soon { background: var(--card-bg); }
+    .current-hw-card.normal {
+      background: color-mix(in srgb, var(--pastel-mint-bg) 45%, var(--bg-base));
+      box-shadow: 0 6px 16px rgba(11, 93, 56, 0.1);
+    }
 
     /* --- HORIZONTAL PASTEL BENTO CARDS (Timetable & Deadlines - Matches Reference Top-Right) --- */
     .horizontal-scroll {
@@ -773,8 +786,8 @@
     .cal-day-label { font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; }
     .cal-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1/1; border-radius: 12px; background: var(--input-bg); cursor: pointer; transition: transform 0.18s var(--spring-bounce), background-color 0.2s ease; font-weight: 600; font-size: 13px; }
     .cal-cell:active { transform: scale(0.9); }
-    .cal-cell.today { background: var(--pastel-pink-bg) !important; color: var(--pastel-pink-ink) !important; font-weight: 800; }
-    .cal-cell.selected { background: var(--accent) !important; color: #FFFFFF !important; font-weight: 800; box-shadow: 0 6px 14px rgba(24, 24, 21, 0.2); }
+    .cal-cell.today { background: var(--pastel-mint-bg) !important; color: var(--pastel-mint-ink) !important; font-weight: 800; }
+    .cal-cell.selected { background: #E5E7EB !important; color: #374151 !important; font-weight: 800; box-shadow: 0 6px 14px rgba(24, 24, 21, 0.12); }
     .cal-cell.empty { background: transparent; cursor: default; }
     .cal-dots { display: flex; gap: 3px; margin-top: 3px; justify-content: center; }
     .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
@@ -804,7 +817,7 @@
     #calendar-screen.active { padding: 0; background: var(--bg-base); }
     #cal-app-shell {
       --cal-line: rgba(24, 24, 21, 0.1);
-      --cal-selected-cell: var(--pastel-blue-bg);
+      --cal-selected-cell: #E5E7EB;
       --cal-active-pill: var(--pastel-mint-bg);
       --cal-hover: rgba(24, 24, 21, 0.04);
       display: flex;
@@ -824,6 +837,15 @@
     }
     @media (max-width: 849px) {
       #calendar-screen.active { position: fixed; inset: 0; width: 100%; height: 100dvh; overflow: hidden; z-index: 9000; padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 76px); background: var(--bg-base); }
+      #calendar-stage::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 120px;
+        background: linear-gradient(to bottom, transparent, var(--bg-base));
+        pointer-events: none;
+        z-index: 20;
+      }
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -844,6 +866,8 @@
     .cal-text-sub { color: var(--text-secondary); }
     .cal-hover:hover { background: var(--cal-hover); }
     .cal-accent-bg { background: var(--accent-grad) !important; color: #FFFFFF !important; }
+    .cal-today-circle { background: var(--pastel-mint-bg) !important; color: var(--pastel-mint-ink) !important; }
+    .cal-selected-circle { background: #E5E7EB !important; color: #374151 !important; }
     .cal-accent-text { color: var(--accent) !important; }
     .cal-selected-bg { background: var(--cal-selected-cell) !important; }
     .cal-active-pill { background: var(--accent) !important; color: #FFFFFF !important; font-weight: 700; }
@@ -1036,7 +1060,13 @@
     }
 
     #signout-wrap { display: flex; justify-content: center; }
-    #signout-wrap button { width: min(420px, 100%) !important; }
+    #signout-wrap button {
+      width: min(420px, 100%) !important;
+      background: var(--pastel-pink-bg) !important;
+      color: var(--pastel-pink-ink) !important;
+      border: 1px solid rgba(136, 27, 46, 0.12) !important;
+      box-shadow: 0 6px 16px rgba(136, 27, 46, 0.1) !important;
+    }
 
     /* --- TIMETABLE EDITOR --- */
     .tt-day-ovoid { flex: 0 0 auto; border-radius: 999px !important; padding: 10px 20px !important; font-size: 13.5px !important; font-weight: 700 !important; border: 1px solid var(--card-border) !important; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.15s var(--spring-bounce); }
@@ -1051,12 +1081,13 @@
     .tt-matrix-input.tt-matrix-empty { border-color: rgba(239, 68, 68, 0.5) !important; background: rgba(239, 68, 68, 0.08) !important; }
 
     #tos-btn { width: 100%; padding: 14px; font-size: 15px; font-weight: 700; border-radius: 999px; background: var(--input-bg); color: var(--text-secondary); border: 1px solid var(--card-border); cursor: not-allowed; opacity: 0.6; }
-    #tos-btn.active { background: var(--accent) !important; color: #FFFFFF !important; border: none !important; cursor: pointer !important; opacity: 1 !important; }
+    #tos-btn.active { background: var(--accent-grad) !important; color: #FFFFFF !important; border: none !important; cursor: pointer !important; opacity: 1 !important; }
 
     /* --- DIALOG & TOAST --- */
     #app-dialog-modal { display: none; position: fixed; inset: 0; z-index: 150000; background: rgba(17, 20, 19, 0.55); backdrop-filter: blur(14px); align-items: center; justify-content: center; padding: 24px; opacity: 0; transition: opacity 0.2s ease; }
     #app-dialog-modal.visible { opacity: 1; }
-    #app-toast { position: fixed; top: max(24px, calc(env(safe-area-inset-top) + 12px)); left: 50%; transform: translate3d(-50%, -60px, 0); background: var(--accent); color: #FFFFFF; padding: 12px 22px; border-radius: 999px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22); font-size: 13.5px; font-weight: 700; z-index: 200000; pointer-events: none; transition: transform 0.32s var(--spring-bounce), opacity 0.25s ease; opacity: 0; }
+    #app-toast { position: fixed; top: max(24px, calc(env(safe-area-inset-top) + 12px)); left: 50%; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.4; transform: translate3d(-50%, -60px, 0); background: #F3F4F6; color: #374151; border: 2px solid #16A34A; padding: 12px 18px; border-radius: 18px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16); font-size: 13.5px; font-weight: 700; z-index: 200000; pointer-events: none; transition: transform 0.32s var(--spring-bounce), opacity 0.25s ease; opacity: 0; }
+    #app-toast.is-error { border-color: #DC2626; }
     #app-toast.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
 
     /* --- GLOBAL SEARCH MODAL --- */
@@ -1154,6 +1185,47 @@
     .mobile-grid-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 8px; border-radius: 20px; background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-primary); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform 0.15s var(--spring-bounce); }
     .mobile-grid-item:active { transform: scale(0.94); }
     .mobile-grid-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: #FFFFFF; }
+    #mobile-more-modal {
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: max(16px, calc(env(safe-area-inset-top) + 12px)) 12px calc(env(safe-area-inset-bottom) + 82px);
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      pointer-events: none;
+    }
+    #mobile-more-modal .mobile-sheet-card {
+      width: min(250px, calc(100vw - 24px));
+      max-width: 250px;
+      padding: 12px;
+      gap: 8px;
+      border-radius: 20px;
+      pointer-events: auto;
+      transform: translate(12px, 12px) scale(0.96);
+      transition: transform 0.22s ease;
+    }
+    #mobile-more-modal.visible .mobile-sheet-card { transform: translate(0, 0) scale(1); }
+    #mobile-more-modal .mobile-sheet-header { padding: 2px 4px; }
+    #mobile-more-modal .mobile-sheet-title { margin: 0; font-size: 16px; }
+    #mobile-more-modal .mobile-sheet-grid { display: flex; flex-direction: column; gap: 4px; }
+    #mobile-more-modal .mobile-grid-item {
+      min-height: 44px;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+    }
+    #mobile-more-modal .mobile-grid-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #475569, #0F172A);
+    }
+    #mobile-more-modal .mobile-grid-item > span:last-child { flex: 1; text-align: left; }
   </style>
 </head>
 <body>
@@ -1165,13 +1237,13 @@
   <div id="tos-modal" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s ease;">
     <div class="app-card" style="padding:28px 24px;width:100%;max-width:440px;">
       <h2 style="margin-top:0;margin-bottom:14px;font-size:22px;text-align:center;">Terms of Service</h2>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.55;margin:0 auto 12px;">By using this app, you <strong>agree</strong> to use the platform <strong>appropriately</strong> and <strong>lawfully</strong>.</p>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;margin:0 auto 20px;padding:12px;border-radius:12px;background:var(--input-bg);border:1px solid var(--card-border);"><strong>Privacy & Storage Notice:</strong> Server chats and file transfers are <strong>not end-to-end encrypted</strong>—do not share passwords, addresses, or sensitive personal information. Messages are relayed via the server and saved locally on your device, where they are <strong>automatically deleted after 10 days</strong>.</p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.55;margin:0 auto 20px;">By using this app, you <strong>agree</strong> to use the platform <strong>appropriately</strong> and <strong>lawfully</strong>. <strong>Privacy & Storage Notice:</strong> All server chats and file transfers are <strong>not end-to-end encrypted</strong>. You assume all risk for data transmission and are strictly prohibited from sharing passwords, addresses, or sensitive personal information. Messages are relayed via our servers, stored locally on your device, and <strong>permanently deleted after 10 days</strong>.</p>
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;">
         <input type="checkbox" id="tos-checkbox" onchange="toggleTosBtn(this.checked)">
         <label for="tos-checkbox">I have read and <strong>agree</strong> to the terms.</label>
       </div>
       <button id="tos-btn" disabled onclick="acceptTos()">Next</button>
+      <p style="font-size:12px;color:var(--text-secondary);line-height:1.4;text-align:center;margin:14px 0 0;">From the developer: E.S Studios</p>
     </div>
   </div>
   <div id="app-dialog-modal" role="dialog" aria-modal="true" aria-labelledby="app-dialog-title">
@@ -1404,13 +1476,10 @@
   </div>
 
   <!-- Mobile More Menu Popup (Tutor, Groups, Spotify, Search, Profile) -->
-  <div id="mobile-more-modal" class="mobile-sheet-backdrop" role="dialog" aria-modal="true" aria-label="More Features" onclick="if(event.target===this) closeMobileSheet('mobile-more-modal')">
+  <div id="mobile-more-modal" class="mobile-sheet-backdrop" role="dialog" aria-modal="false" aria-label="More Features">
     <div class="mobile-sheet-card">
       <div class="mobile-sheet-header">
         <h3 class="mobile-sheet-title">Menu</h3>
-        <button type="button" class="gs-close-btn" aria-label="Close" onclick="closeMobileSheet('mobile-more-modal')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-        </button>
       </div>
       <div class="mobile-sheet-grid">
         <button type="button" class="mobile-grid-item" onclick="closeMobileSheet('mobile-more-modal'); openGlobalSearch();">
@@ -1519,15 +1588,13 @@
         <h1 style="margin-left: 0; display: inline-flex; align-items: center; gap: 12px; line-height: 1.1;"><span>Dashboard</span><span id="iona-title-badge" style="display: none; align-items: center; justify-content: center;"><img src="https://www.google.com/s2/favicons?domain=iona.vic.edu.au&sz=128" alt="Iona College Geelong" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 26 26%22%3E%3Crect width=%2226%22 height=%2226%22 rx=%227%22 fill=%22%230f2a4a%22/%3E%3Cpath d=%22M13 4v18M7 10h12M9 7h8%22 stroke=%22%23d4af37%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M6 19h14l-7 4z%22 fill=%22%23d4af37%22/%3E%3C/svg%3E';"></span></h1>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <div id="home-mini-alert" class="mini-alert" style="display:none;" onclick="navTo('calendar-screen')"></div>
-        
         <!-- 1. Notifications Button & Dropdown -->
         <div style="position: relative;">
           <button type="button" class="icon-btn btn-grey" style="width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important;" aria-label="Notifications" onclick="toggleNotifications(event)">
             <i class="fa-solid fa-bell" style="font-size: 15px;"></i>
             <span id="notif-badge-count" style="display: none; position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--critical); color: #FFFFFF; font-size: 10px; font-weight: 800; align-items: center; justify-content: center; border: 2px solid var(--bg-base); line-height: 1;">0</span>
           </button>
-          <div id="notif-dropdown" class="app-card" style="display: none; position: absolute; top: calc(100% + 10px); right: 0; width: min(300px, 84vw); max-height: 340px; overflow-y: auto; padding: 10px; flex-direction: column; gap: 8px; box-shadow: 0 20px 48px rgba(0,0,0,0.28); z-index: 500;"></div>
+          <div id="notif-dropdown" class="app-card notification-dropdown" style="display: none; padding: 10px; flex-direction: column; gap: 8px; box-shadow: 0 20px 48px rgba(0,0,0,0.28);"></div>
         </div>
 
         <!-- 2. Search Button -->
@@ -1573,7 +1640,8 @@
               <div id="home-weather-temp" class="weather-temp">--°C</div>
               <div id="home-weather-condition" class="weather-condition">Loading weather...</div>
               <div id="home-weather-place" class="weather-place">Detecting location</div>
-              <div class="weather-subtle">Based on your location</div>
+              <div class="weather-subtle">Location is requested only when you tap below.</div>
+              <button type="button" id="weather-location-action" class="weather-location-action" onclick="useCurrentWeatherLocation()">Use my location</button>
               <a id="home-weather-bom" class="weather-bom" href="https://www.bom.gov.au/" target="_blank" rel="noopener noreferrer">BOM ↗</a>
             </div>
             <svg id="home-weather-art" class="weather-art" viewBox="0 0 100 80" aria-hidden="true"></svg>
@@ -1985,7 +2053,7 @@
     </div>
 
     <div class="app-card setting-row cascade-item d-3">
-      <div id="birthday-banner" style="display:none; color: white; background: var(--success); padding: 12px; border-radius: 12px; margin-bottom: 16px; font-weight: 800; text-align: center; font-size: 16px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">🎉 Happy Birthday! 🎉</div>
+      <div id="birthday-banner" style="display:none; color: white; background: var(--success); padding: 12px; border-radius: 12px; margin-bottom: 16px; font-weight: 800; text-align: center; font-size: 16px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">Happy Birthday!</div>
       
       <label for="prof-email" style="font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Email</label>
       <input type="email" id="prof-email" class="full-w-input" readonly disabled aria-describedby="profile-email-note" style="margin-bottom: 4px !important;">
@@ -2139,7 +2207,7 @@
 
     <h3>Notifications</h3>
     <div class="app-card setting-row">
-      <p style="font-size:14px; color:var(--text-secondary); margin:0; line-height:1.4;">Enable homework reminders for this device.</p>
+      <p style="font-size:14px; color:var(--text-secondary); margin:0; line-height:1.4;">Turn on reminders once; your choice is saved on this device.</p>
       <div class="flex-between" style="margin:4px 0;">
         <strong style="font-size:14px;">Reminders</strong>
         <label class="toggle-switch" aria-label="Turn reminders on or off"><input type="checkbox" id="reminders-toggle" onchange="toggleReminderSetting(this.checked)"><span class="slider"></span></label>
@@ -2262,6 +2330,21 @@
           <div class="preset-circle" title="Amber" style="background: linear-gradient(135deg, #F59E0B, #78350F);" onclick="applyThemePreset('amber')"></div>
           <div class="preset-circle" title="Cyan" style="background: linear-gradient(135deg, #06B6D4, #083344);" onclick="applyThemePreset('cyan')"></div>
         </div>
+      </div>
+
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--card-border);">
+        <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 10px;">Mint Green Colours</div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <label for="mint-bg-color" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-secondary);">
+            Mint background
+            <input type="color" id="mint-bg-color" aria-label="Mint background colour" style="width: 48px; height: 36px; border: none; padding: 0; background: none; cursor: pointer; border-radius: 8px;" oninput="updateMintColors(this.value, null)">
+          </label>
+          <label for="mint-ink-color" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-secondary);">
+            Mint text
+            <input type="color" id="mint-ink-color" aria-label="Mint text colour" style="width: 48px; height: 36px; border: none; padding: 0; background: none; cursor: pointer; border-radius: 8px;" oninput="updateMintColors(null, this.value)">
+          </label>
+        </div>
+        <button type="button" class="btn-grey full-w-input" style="padding: 10px; margin-top: 10px; border: none; border-radius: 12px; font-size: 13px; cursor: pointer;" onclick="resetMintColors()">Reset Mint Colours</button>
       </div>
 
       <button type="button" class="add-btn btn-grey full-w-input" style="padding: 12px; margin-top: 14px; font-size: 13.5px; border-radius: 12px;" onclick="resetThemeColor()">
@@ -2663,6 +2746,18 @@
         cursor: pointer;
       }
       .dc-act-btn:hover { color: var(--text-primary); }
+      .dc-invite-code {
+        display: inline-block;
+        padding: 5px 8px;
+        border-radius: 8px;
+        background: var(--pastel-mint-bg);
+        color: var(--pastel-mint-ink);
+      }
+      .dc-pill.dc-invite-code-pill {
+        background: var(--pastel-mint-bg) !important;
+        color: var(--pastel-mint-ink) !important;
+        border-color: color-mix(in srgb, var(--pastel-mint-ink) 18%, transparent) !important;
+      }
       .dc-react-pill {
         padding: 3px 9px;
         border-radius: 999px;
@@ -2731,6 +2826,19 @@
   <div id="spotify-screen" class="screen">
     <style>
       #spotify-screen { max-width: 860px; margin: 0 auto; }
+      .sp-page-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1DB954, #15883e);
+        color: #FFFFFF;
+        font-size: 24px;
+        box-shadow: 0 6px 14px rgba(29, 185, 84, 0.2);
+      }
       .sp-green-btn {
         background: linear-gradient(135deg, #1DB954, #15883e) !important;
         color: #FFFFFF !important;
@@ -2920,7 +3028,7 @@
 
     <div class="header-bar cascade-item d-1">
       <div style="display:flex; align-items:center; gap:10px; flex:1; margin-left:4px;">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.469-.077-.336.132-.67.469-.746 3.809-.87 7.076-.496 9.713 1.115.293.18.386.563.207.856zm1.224-2.722c-.226.367-.706.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.106-.973-.517-.125-.413.108-.848.52-.973 3.632-1.102 8.147-.568 11.234 1.328.366.226.48.707.256 1.071zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.493.15-1.016-.129-1.166-.623-.148-.495.13-1.015.625-1.165 3.532-1.073 9.404-.866 13.115 1.337.445.264.59.838.327 1.282-.264.443-.838.59-1.283.326z"/></svg>
+        <div class="sp-page-icon" aria-hidden="true"><i class="fa-brands fa-spotify"></i></div>
         <h1 style="margin:0;">Study Beats</h1>
       </div>
       <button id="sp-disconnect-btn" class="add-btn btn-grey" style="display:none; min-height:38px; padding:0 14px; font-size:13px;" onclick="disconnectSpotify()">Disconnect</button>
@@ -3020,6 +3128,35 @@
 
   <script>
     const $ = id => document.getElementById(id); const $$ = sel => document.querySelectorAll(sel);
+    const appLibraryLoads = new Map();
+    window.loadAppLibrary = (url, globalName) => {
+      if (window[globalName]) return Promise.resolve(window[globalName]);
+      if (appLibraryLoads.has(url)) return appLibraryLoads.get(url);
+
+      const promise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = url;
+        script.async = true;
+        script.onload = () => {
+          const library = window[globalName];
+          if (library) {
+            resolve(library);
+          } else {
+            appLibraryLoads.delete(url);
+            script.remove();
+            reject(new Error(`${globalName} loaded without exposing its API.`));
+          }
+        };
+        script.onerror = () => {
+          appLibraryLoads.delete(url);
+          script.remove();
+          reject(new Error(`Unable to load ${globalName}.`));
+        };
+        document.head.appendChild(script);
+      });
+      appLibraryLoads.set(url, promise);
+      return promise;
+    };
 
     const safeArr = obj => {
       if (!obj) return [];
@@ -3033,11 +3170,12 @@
       set: (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
     };
 
-    function showToast(msg, dur) {
+    function showToast(msg, dur, type = 'success') {
       if (!dur) dur = 3000;
       const t = $('app-toast');
       if (!t) return;
       t.textContent = msg;
+      t.classList.toggle('is-error', type === 'error');
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), dur);
     }
@@ -3119,12 +3257,16 @@
         root.style.setProperty('--accent-grad', appSet.solidColor || '#181815');
         root.style.setProperty('--accent', appSet.solidColor || '#181815');
       } else {
-        const c1 = appSet.gradColor1 || '#272722';
-        const c2 = appSet.gradColor2 || '#121210';
+        const c1 = appSet.gradColor1 || '#475569';
+        const c2 = appSet.gradColor2 || '#0F172A';
         const dir = appSet.gradDir || '135deg';
         root.style.setProperty('--accent-grad', dir === 'radial' ? `radial-gradient(circle, ${c1}, ${c2})` : `linear-gradient(${dir}, ${c1}, ${c2})`);
         root.style.setProperty('--accent', c1);
       }
+      if (appSet.mintBg) root.style.setProperty('--pastel-mint-bg', appSet.mintBg);
+      else root.style.removeProperty('--pastel-mint-bg');
+      if (appSet.mintInk) root.style.setProperty('--pastel-mint-ink', appSet.mintInk);
+      else root.style.removeProperty('--pastel-mint-ink');
       const uiSc = appSet.uiScale !== undefined ? appSet.uiScale : 50;
       applyUiScale(uiSc);
 
@@ -3163,11 +3305,27 @@
         if ($('theme-grad-direction'))$('theme-grad-direction').value = dir;
         if ($('theme-preview-strip'))$('theme-preview-strip').style.background = dir === 'radial' ? `radial-gradient(circle, ${c1}, ${c2})` : `linear-gradient(${dir}, ${c1}, ${c2})`;
       }
+      if ($('mint-bg-color')) $('mint-bg-color').value = appSet.mintBg || '#D6F5E3';
+      if ($('mint-ink-color')) $('mint-ink-color').value = appSet.mintInk || '#0B5D38';
     }
     function setThemeType(type) { pSnd('tick'); appSet.themeType = type; appSetApply(); saveAppSettings(); }
     function updateSolidColor(hex) { appSet.solidColor = hex; appSetApply(); saveAppSettings(); }
     function updateGradColors(c1, c2) { if (c1) appSet.gradColor1 = c1; if (c2) appSet.gradColor2 = c2; appSetApply(); saveAppSettings(); }
     function updateGradDirection(dir) { appSet.gradDir = dir; appSetApply(); saveAppSettings(); }
+    function updateMintColors(bg, ink) {
+      if (bg) appSet.mintBg = bg;
+      if (ink) appSet.mintInk = ink;
+      appSetApply();
+      saveAppSettings();
+    }
+    function resetMintColors() {
+      pSnd('tick');
+      delete appSet.mintBg;
+      delete appSet.mintInk;
+      appSetApply();
+      saveAppSettings();
+      showToast('Mint colours reset to default');
+    }
     function applyThemePreset(preset) {
       pSnd('tick'); appSet.themeType = 'gradient'; appSet.gradDir = '135deg';
       if (preset === 'navy') { appSet.gradColor1 = '#475569'; appSet.gradColor2 = '#0F172A'; }
@@ -3179,8 +3337,17 @@
       appSetApply(); saveAppSettings();
     }
     function resetThemeColor() {
-      pSnd('tick'); appSet.themeType = 'gradient'; appSet.gradColor1 = '#475569'; appSet.gradColor2 = '#0F172A';
-      appSet.gradDir = '135deg'; appSet.solidColor = '#1E3A8A'; appSetApply(); saveAppSettings(); showToast("Theme reset to default");
+      pSnd('tick');
+      appSet.themeType = 'gradient';
+      appSet.gradColor1 = '#475569';
+      appSet.gradColor2 = '#0F172A';
+      appSet.gradDir = '135deg';
+      appSet.solidColor = '#1E3A8A';
+      delete appSet.mintBg;
+      delete appSet.mintInk;
+      appSetApply();
+      saveAppSettings();
+      showToast("Theme reset to default");
     }
 
     // --- CRITICAL MISSING VARIABLES ADDED ---
@@ -3245,6 +3412,7 @@
     auth.onAuthStateChanged((user) => {
       authUser = user;
       authReady = true; 
+      updateSettingsAccountState(user);
       syncAuthState();
     });
 
@@ -3355,7 +3523,7 @@
     async function notifyDiscordActivity(srvName, chanLabel, author, text, isFile = false) {
   pSnd('pop');
   const preview = isFile ? `Sent a file: ${text}` : text;
-  showToast(`💬 ${srvName} (#${chanLabel}) — ${author}: ${preview.slice(0, 48)}`, 4000);
+  showToast(`${srvName} (#${chanLabel}) — ${author}: ${preview.slice(0, 48)}`, 4000);
 
   if (!remindersEnabled) return;
   if (!await ensureNotificationPermission()) return;
@@ -3712,11 +3880,11 @@
             `).join('')}
             <div class="dc-cat" style="margin-top:12px;">SERVER INVITE</div>
             <div style="padding:8px 10px; border-radius:12px; background:var(--input-bg); border:1px solid var(--dc-border); display:flex; align-items:center; justify-content:space-between;">
-              <span style="font-family:monospace; font-weight:800; font-size:13px;">${code}</span>
+              <span class="dc-invite-code" style="font-family:monospace; font-weight:800; font-size:13px;">${code}</span>
               <button type="button" class="dc-act-btn" onclick="copyDiscordInvite('${code}')">Copy</button>
             </div>
             <div style="padding:8px 10px; font-size:11px; color:var(--text-secondary); line-height:1.4;">
-              🔒 Unencrypted • Auto-deletes locally after 10 days.
+              Unencrypted • Auto-deletes locally after 10 days.
             </div>
             <button type="button" class="dc-chan-btn" style="color:var(--critical); margin-top:auto;" onclick="leaveDiscordServer('${code}')">
               <i class="fa-solid fa-right-from-bracket"></i>
@@ -3739,7 +3907,7 @@
           <button type="button" class="dc-pill ${dcState.activeChannel === ch.id ? 'active' : ''}" onclick="selectDcChannel('${ch.id}')">
             <i class="fa-solid ${ch.icon}"></i> ${ch.label}
           </button>
-        `).join('') + `<button type="button" class="dc-pill" onclick="copyDiscordInvite('${code}')"><i class="fa-solid fa-link"></i> ${code}</button>`;
+        `).join('') + `<button type="button" class="dc-pill dc-invite-code-pill" onclick="copyDiscordInvite('${code}')"><i class="fa-solid fa-link"></i> ${code}</button>`;
       }
 
       const activeChObj = DC_CHANNELS.find(c => c.id === dcState.activeChannel) || DC_CHANNELS[0];
@@ -3807,7 +3975,7 @@
       const chanMsgsObj = activeBox.channels && activeBox.channels[dcState.activeChannel] ? Object.values(activeBox.channels[dcState.activeChannel]) : [];
       chanMsgsObj.sort((a, b) => (a.ts || 0) - (b.ts || 0));
 
-      const noticeBanner = `<div style="padding:8px 12px; border-radius:12px; background:var(--input-bg); border:1px solid var(--dc-border); font-size:11.5px; color:var(--text-secondary); text-align:center;">⚠️ Chats are not encrypted—do not share personal information. Messages save locally and auto-delete after 10 days.</div>`;
+      const noticeBanner = `<div style="padding:8px 12px; border-radius:12px; background:var(--input-bg); border:1px solid var(--dc-border); font-size:11.5px; color:var(--text-secondary); text-align:center;">Chats are not encrypted—do not share personal information. Messages save locally and auto-delete after 10 days.</div>`;
 
       body.innerHTML = noticeBanner + (chanMsgsObj.length ? chanMsgsObj.map(m => {
         const isMine = m.uid === me.uid;
@@ -3830,7 +3998,7 @@
               ${m.fileData ? (String(m.fileType || '').startsWith('image/')
                 ? `<img src="${m.fileData}" style="max-width:260px; max-height:190px; border-radius:12px; margin-top:8px; display:block; cursor:pointer;" onclick="openPhotoViewer('${m.fileData}')">`
                 : `<div class="dc-file-card" style="margin-top:8px; max-width:340px;">
-                    <span style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📎 ${escapeCalendarText(m.fileName)}</span>
+                    <span style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><i class="fa-solid fa-paperclip" aria-hidden="true"></i> ${escapeCalendarText(m.fileName)}</span>
                     <button type="button" class="add-btn" style="min-height:32px; padding:0 10px; font-size:12px;" onclick="downloadDataUri('${m.fileData}', '${escapeCalendarText(m.fileName)}')">Download</button>
                   </div>`
               ) : ''}
@@ -3893,9 +4061,9 @@
 
     async function createDiscordServer() {
       const me = getDcUser();
-      if (!me || !db) { showToast('Sign in to create a server.'); return; }
+      if (!me || !db) { showToast('Sign in to create a server.', 3000, 'error'); return; }
       const name = $('dc-new-srv-name')?.value.trim();
-      if (!name) { showToast('Enter a server name.'); return; }
+      if (!name) { showToast('Enter a server name.', 3000, 'error'); return; }
 
       const code = makeStudyGroupCode();
       // Only lightweight metadata lives in Firebase; messages are relayed & deleted
@@ -3925,23 +4093,23 @@
         showToast(`Server "${name}" created!`);
       } catch (e) {
         console.error('Create Server Error:', e);
-        showToast(e?.code === 'PERMISSION_DENIED' ? 'Firebase rules denied studyGroups.' : 'Could not create server.');
+        showToast(e?.code === 'PERMISSION_DENIED' ? 'Firebase rules denied studyGroups.' : 'Could not create server.', 3000, 'error');
       }
     }
 
     async function joinDiscordServerByCode(rawCode, silent = false) {
       const me = getDcUser();
-      if (!me || !db) { if (!silent) showToast('Sign in to join a server.'); return; }
+      if (!me || !db) { if (!silent) showToast('Sign in to join a server.', 3000, 'error'); return; }
       const code = String(rawCode || '').trim().toUpperCase();
       if (!/^[A-Z2-9]{6,12}$/.test(code)) {
-        if (!silent) showToast('Enter a valid invite code.');
+        if (!silent) showToast('Enter a valid invite code.', 3000, 'error');
         return;
       }
       try {
         const snap = await db.ref(`studyGroups/${code}`).once('value');
         const val = snap.val();
         if (!val || !val.name) {
-          if (!silent) showToast('Server not found.');
+          if (!silent) showToast('Server not found.', 3000, 'error');
           return;
         }
         await db.ref(`studyGroups/${code}/members/${me.uid}`).set({
@@ -3960,7 +4128,7 @@
         renderDiscordApp();
         showToast(`Joined ${val.name}!`);
       } catch (e) {
-        if (!silent) showToast('Could not join server.');
+        if (!silent) showToast('Could not join server.', 3000, 'error');
       }
     }
 
@@ -4055,7 +4223,7 @@
           setTimeout(() => relayRef.remove().catch(() => {}), 800);
         }
       } catch (e) {
-        showToast('Saved locally; relay offline.');
+        showToast('Saved locally; relay offline.', 3000, 'error');
       }
     }
 
@@ -4066,7 +4234,7 @@
       const code = dcState.activeCode;
       if (!file || !me || !db || !code) return;
       if (file.size > 2.5 * 1024 * 1024) {
-        showToast('Please choose a file smaller than 2.5 MB.');
+        showToast('Please choose a file smaller than 2.5 MB.', 3000, 'error');
         return;
       }
       const reader = new FileReader();
@@ -4099,7 +4267,7 @@
     function downloadDiscordFile(code, fileId) {
       const box = dcState.localStore[code];
       const file = box && box.files && box.files[fileId];
-      if (!file || !file.data) { showToast('File expired or unavailable.'); return; }
+      if (!file || !file.data) { showToast('File expired or unavailable.', 3000, 'error'); return; }
       downloadDataUri(file.data, file.name);
     }
 
@@ -4188,7 +4356,7 @@
     async function notifyDiscordActivity(srvName, chanLabel, author, text, isFile = false) {
   pSnd('pop');
   const preview = isFile ? `Sent a file: ${text}` : text;
-  showToast(`💬 ${srvName} (#${chanLabel}) — ${author}: ${preview.slice(0, 48)}`, 4000);
+  showToast(`${srvName} (#${chanLabel}) — ${author}: ${preview.slice(0, 48)}`, 4000);
 
   if (!remindersEnabled) return;
   if (!await ensureNotificationPermission()) return;
@@ -4477,7 +4645,7 @@
             `).join('')}
             <div class="dc-cat" style="margin-top:12px;">SERVER INVITE</div>
             <div style="padding:8px 10px; border-radius:12px; background:var(--input-bg); border:1px solid var(--dc-border); display:flex; align-items:center; justify-content:space-between;">
-              <span style="font-family:monospace; font-weight:800; font-size:13px;">${code}</span>
+              <span class="dc-invite-code" style="font-family:monospace; font-weight:800; font-size:13px;">${code}</span>
               <button type="button" class="dc-act-btn" onclick="copyDiscordInvite('${code}')">Copy</button>
             </div>
             <button type="button" class="dc-chan-btn" style="color:var(--critical); margin-top:auto;" onclick="leaveDiscordServer('${code}')">
@@ -4501,7 +4669,7 @@
           <button type="button" class="dc-pill ${dcState.activeChannel === ch.id ? 'active' : ''}" onclick="selectDcChannel('${ch.id}')">
             <i class="fa-solid ${ch.icon}"></i> ${ch.label}
           </button>
-        `).join('') + `<button type="button" class="dc-pill" onclick="copyDiscordInvite('${code}')"><i class="fa-solid fa-link"></i> ${code}</button>`;
+        `).join('') + `<button type="button" class="dc-pill dc-invite-code-pill" onclick="copyDiscordInvite('${code}')"><i class="fa-solid fa-link"></i> ${code}</button>`;
       }
 
       const activeChObj = DC_CHANNELS.find(c => c.id === dcState.activeChannel) || DC_CHANNELS[0];
@@ -4591,7 +4759,7 @@
               ${m.fileData ? (String(m.fileType || '').startsWith('image/')
                 ? `<img src="${m.fileData}" style="max-width:260px; max-height:190px; border-radius:12px; margin-top:8px; display:block; cursor:pointer;" onclick="openPhotoViewer('${m.fileData}')">`
                 : `<div class="dc-file-card" style="margin-top:8px; max-width:340px;">
-                    <span style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📎 ${escapeCalendarText(m.fileName)}</span>
+                    <span style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><i class="fa-solid fa-paperclip" aria-hidden="true"></i> ${escapeCalendarText(m.fileName)}</span>
                     <button type="button" class="add-btn" style="min-height:32px; padding:0 10px; font-size:12px;" onclick="downloadDataUri('${m.fileData}', '${escapeCalendarText(m.fileName)}')">Download</button>
                   </div>`
               ) : ''}
@@ -4654,9 +4822,9 @@
 
     async function createDiscordServer() {
       const me = getDcUser();
-      if (!me || !db) { showToast('Sign in to create a server.'); return; }
+      if (!me || !db) { showToast('Sign in to create a server.', 3000, 'error'); return; }
       const name = $('dc-new-srv-name')?.value.trim();
-      if (!name) { showToast('Enter a server name.'); return; }
+      if (!name) { showToast('Enter a server name.', 3000, 'error'); return; }
 
       const code = makeStudyGroupCode();
       const serverPayload = {
@@ -4691,23 +4859,23 @@
         const msg = (e && e.code === 'PERMISSION_DENIED')
           ? 'Firebase permission denied on studyGroups. Check Database Rules.'
           : `Error: ${e?.message || 'Check connection.'}`;
-        showToast(msg, 4500);
+        showToast(msg, 4500, 'error');
       }
     }
 
     async function joinDiscordServerByCode(rawCode, silent = false) {
       const me = getDcUser();
-      if (!me || !db) { if (!silent) showToast('Sign in to join a server.'); return; }
+      if (!me || !db) { if (!silent) showToast('Sign in to join a server.', 3000, 'error'); return; }
       const code = String(rawCode || '').trim().toUpperCase();
       if (!/^[A-Z2-9]{6,12}$/.test(code)) {
-        if (!silent) showToast('Enter a valid invite code.');
+        if (!silent) showToast('Enter a valid invite code.', 3000, 'error');
         return;
       }
       try {
         const snap = await db.ref(`studyGroups/${code}`).once('value');
         const val = snap.val();
         if (!val || !val.name) {
-          if (!silent) showToast('Server not found.');
+          if (!silent) showToast('Server not found.', 3000, 'error');
           return;
         }
         await db.ref(`studyGroups/${code}/members/${me.uid}`).set({
@@ -4727,7 +4895,7 @@
         renderDiscordApp();
         showToast(`Joined ${val.name}!`);
       } catch (e) {
-        if (!silent) showToast('Could not join server.');
+        if (!silent) showToast('Could not join server.', 3000, 'error');
       }
     }
 
@@ -4787,7 +4955,7 @@
       try {
         await db.ref(`studyGroups/${code}/channels/${chan}/${msgId}`).set(msgObj);
       } catch (e) {
-        showToast('Failed to send message.');
+        showToast('Failed to send message.', 3000, 'error');
       }
     }
 
@@ -4798,7 +4966,7 @@
       const code = dcState.activeCode;
       if (!file || !me || !db || !code) return;
       if (file.size > 4 * 1024 * 1024) {
-        showToast('Please choose a file smaller than 4 MB.');
+        showToast('Please choose a file smaller than 4 MB.', 3000, 'error');
         return;
       }
       const reader = new FileReader();
@@ -4819,7 +4987,7 @@
           pSnd('success');
           showToast(`Transferred "${file.name}"!`);
         } catch (err) {
-          showToast('File transfer failed.');
+          showToast('File transfer failed.', 3000, 'error');
         }
       };
       reader.readAsDataURL(file);
@@ -4828,7 +4996,7 @@
     function downloadDiscordFile(code, fileId) {
       const srv = dcState.servers[code];
       const file = srv && srv.files && srv.files[fileId];
-      if (!file || !file.data) { showToast('File unavailable.'); return; }
+      if (!file || !file.data) { showToast('File unavailable.', 3000, 'error'); return; }
       downloadDataUri(file.data, file.name);
     }
 
@@ -5037,7 +5205,7 @@
           writeCloudData();
           updateAllAvatars();
           pSnd('success');
-          showToast("Profile avatar updated in HD! 📷");
+          showToast("Profile avatar updated in HD!");
         }; 
         img.src = ev.target.result; 
       };
@@ -5086,12 +5254,12 @@
       const draft = getProfileDraft();
       const year = Number(draft.y);
       if (!draft.f || !draft.l) {
-        showToast('Please enter both your first and last name.');
+        showToast('Please enter both your first and last name.', 3000, 'error');
         (!$('prof-first').value.trim() ? $('prof-first') : $('prof-last')).focus();
         return;
       }
       if (!Number.isInteger(year) || year < 0 || year > 12) {
-        showToast('Please choose a valid year level.');
+        showToast('Please choose a valid year level.', 3000, 'error');
         $('prof-year').focus();
         return;
       }
@@ -5134,6 +5302,11 @@
         return;
       }
       if (screenId === 'mobile-more-trigger') {
+        const moreMenu = $('mobile-more-modal');
+        if (moreMenu && moreMenu.classList.contains('visible')) {
+          closeMobileSheet('mobile-more-modal');
+          return;
+        }
         highlightNavPill(navElement || document.querySelector('.nav-item[data-screen="mobile-more-trigger"]'));
         openMobileSheet('mobile-more-modal');
         return;
@@ -5407,9 +5580,9 @@
           ttEditorSubjects.sort();
           renderTtSubList();
           renderTtEditorGrid();
-          showToast("Added to subject list! 📚");
+          showToast("Added to subject list!");
       } else {
-          showToast("Subject already in list.");
+          showToast("Subject already in list.", 3000, 'error');
       }
       input.value = '';
     }
@@ -5621,7 +5794,7 @@
       });
 
       syncSubjectsWithTimetable(allSubs);
-      showToast("Timetable saved and subjects synced! 📅");
+      showToast("Timetable saved and subjects synced!");
       if (ttEditorSource === 'ob' || ttEditorSource === 'manual') {
         finishOnboarding();
       } else {
@@ -6000,7 +6173,7 @@
       progress?.classList.add('visible');
       updateProgress(0, 'Preparing scan...');
       const origText = btn.innerHTML;
-      btn.innerHTML = '⏳ Reading Timetable (OCR)...';
+      btn.innerHTML = 'Reading Timetable (OCR)...';
       btn.style.opacity = '0.7';
       btn.style.pointerEvents = 'none';
 
@@ -6010,7 +6183,8 @@
         const imageVariants = createTimetableOcrVariants(image);
         const totalPasses = imageVariants.length * 2;
         let completedPasses = 0;
-        worker = await Tesseract.createWorker('eng', 1, {
+        const tesseract = await window.loadAppLibrary('https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js', 'Tesseract');
+        worker = await tesseract.createWorker('eng', 1, {
           logger: message => {
             const passProgress = Number(message.progress) || 0;
             const overall = ((completedPasses + passProgress) / totalPasses) * 100;
@@ -6046,7 +6220,7 @@
         queueCloudWrite();
         pSnd('success');
         updateProgress(100, 'Scan complete.');
-        btn.innerHTML = '✅ Schedule Parsed!';
+        btn.innerHTML = 'Schedule Parsed!';
         btn.style.background = 'var(--success)';
         btn.style.color = '#FFF';
         showToast(`Found ${parsed.detectedCount} timetable entries. Cycle starts Monday ${ttCycleStartDate}. Review and adjust them below.`);
@@ -6206,8 +6380,14 @@
     function updateSettingsAccountState(user) {
       const account = $('sync-account');
       const loginButton = $('settings-login-btn');
+      const isSignedIn = !!user;
       if (account) account.textContent = user ? (user.email || 'Signed in with Google') : (guestMode ? 'Guest mode - this device only' : 'Not signed in');
-      if (loginButton) loginButton.hidden = !!user || !guestMode;
+      if (loginButton) {
+        loginButton.hidden = !isSignedIn && !guestMode;
+        loginButton.disabled = isSignedIn;
+        loginButton.className = isSignedIn ? 'add-btn btn-grey' : 'add-btn';
+        loginButton.textContent = isSignedIn ? 'Signed in' : 'Sign in to sync';
+      }
     }
 
     function skipForNow() {
@@ -6908,7 +7088,6 @@
 
       updRUI();
       updHUI();
-      renderMiniAlert();
 
       queueCloudWrite();
     }
@@ -6965,11 +7144,14 @@
       return Math.ceil((parseDate(ds) - new Date().setHours(0,0,0,0)) / 86400000);
     }
 
+    function saveReminderSetting() {
+      safeStorage.set('org_reminders_enabled', remindersEnabled);
+      queueCloudWrite();
+    }
+
     async function ensureNotificationPermission() {
       if (!('Notification' in window) || !window.isSecureContext) return false;
-      if (Notification.permission === 'granted') return true;
-      if (Notification.permission !== 'default') return false;
-      return (await Notification.requestPermission()) === 'granted';
+      return Notification.permission === 'granted';
     }
 
     async function setupNotifications() {
@@ -7016,12 +7198,14 @@
         saveReminderSetting();
         clearTimeout(calendarReminderTimer);
         $('notification-status').textContent = 'Reminders are turned off.';
+        if ($('enable-notifications-btn')) $('enable-notifications-btn').textContent = 'Enable notifications';
         return;
       }
       if ('Notification' in window && Notification.permission === 'granted') {
         remindersEnabled = true;
         saveReminderSetting();
         $('notification-status').textContent = 'Notifications enabled on this device.';
+        if ($('enable-notifications-btn')) $('enable-notifications-btn').textContent = 'Notifications enabled';
         scheduleCalendarReminders();
         return;
       }
@@ -7030,13 +7214,24 @@
     }
 
     function updateReminderSettingUI() {
+      const permission = 'Notification' in window ? Notification.permission : 'unsupported';
       if ($('reminders-toggle')) $('reminders-toggle').checked = remindersEnabled;
       if ($('notification-status')) {
-        $('notification-status').textContent = remindersEnabled
-          ? 'Notifications enabled on this device.'
-          : 'Reminders are turned off.';
+        $('notification-status').textContent = !('Notification' in window)
+          ? 'Notifications are not supported by this browser.'
+          : remindersEnabled && permission === 'granted'
+            ? 'Notifications enabled on this device.'
+            : remindersEnabled && permission === 'denied'
+              ? 'Reminders are saved, but notifications are blocked in browser settings.'
+              : remindersEnabled
+                ? 'Reminders are saved. Enable notifications here if this device asks again.'
+                : 'Reminders are turned off.';
       }
-      if ($('enable-notifications-btn')) $('enable-notifications-btn').textContent = remindersEnabled ? 'Notifications enabled' : 'Enable notifications';
+      if ($('enable-notifications-btn')) {
+        $('enable-notifications-btn').textContent = remindersEnabled && permission === 'granted'
+          ? 'Notifications enabled'
+          : permission === 'denied' ? 'Check browser settings' : 'Enable notifications';
+      }
     }
 
     function promptCalendarReminderPreference() {
@@ -7082,27 +7277,6 @@
       return parseDate(ds).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
-    function renderMiniAlert() {
-      let upcomingCount = 0;
-      sData.forEach(sub => {
-        safeArr(sub.homework).forEach(hw => {
-          if (hw && hw.date) {
-            const days = gDD(hw.date);
-            if (days >= -1 && days <= 3) upcomingCount++;
-          }
-        });
-      });
-      const alertEl = $('home-mini-alert');
-      if (alertEl) {
-        if (upcomingCount > 0) {
-          alertEl.style.display = 'flex';
-          alertEl.innerHTML = `${upcomingCount} Task${upcomingCount > 1 ? 's' : ''} Soon`;
-        } else {
-          alertEl.style.display = 'none';
-        }
-      }
-    }
-
     function openAddHw() {
       $('global-new-hw-desc').value = '';
       $('global-new-hw-date').value = '';
@@ -7116,7 +7290,7 @@
       const dt = $('global-new-hw-date').value;
       if (!d || !dt || !subId) {
         pSnd('tick');
-        showToast("Please fill in description and due date.");
+        showToast("Please fill in description and due date.", 3000, 'error');
         return;
       }
       pSnd('pop');
@@ -7127,14 +7301,24 @@
       }
       sDat();
       pSnd('success');
-      showToast("Homework added! 📝");
+      showToast("Homework added!");
       goHome();
     }
 
     const WEATHER_FALLBACK = { lat: -38.1499, lon: 144.3617, place: 'Geelong' };
     const WEATHER_CACHE_KEY = 'org_weather_cache_v2';
+    const WEATHER_DEVICE_LOCATION_KEY = 'org_weather_device_location_v1';
     sessionStorage.removeItem('org_weather_cache_v1');
     let weatherRequest = null;
+    function normalizeWeatherCoords(value) {
+      if (!value || value.lat == null || value.lon == null) return null;
+      const lat = Number(value.lat);
+      const lon = Number(value.lon);
+      return Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lon) && lon >= -180 && lon <= 180
+        ? { lat, lon }
+        : null;
+    }
+
     const WEATHER_CODES = {
       0: ['Clear Sky', 'clear'], 1: ['Mainly Clear', 'clear'], 2: ['Partly Cloudy', 'cloud'],
       3: ['Overcast', 'cloud'], 45: ['Foggy', 'cloud'], 48: ['Rime Fog', 'cloud'],
@@ -7211,7 +7395,54 @@
         await initWeatherWidget();
       } catch (error) {
         console.warn('Custom weather location unavailable:', error);
-        showToast('Could not find that suburb or city');
+        showToast('Could not find that suburb or city', 3000, 'error');
+      }
+    }
+
+    async function useCurrentWeatherLocation() {
+      const button = $('weather-location-action');
+      if (!window.isSecureContext || !navigator.geolocation) {
+        showToast('Location services are not available in this browser context.', 3000, 'error');
+        return;
+      }
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Getting location...';
+      }
+
+      try {
+        const position = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: false,
+            timeout: 10000,
+            maximumAge: 600000
+          });
+        });
+        const coords = normalizeWeatherCoords({
+          lat: position.coords.latitude,
+          lon: position.coords.longitude
+        });
+        if (!coords) throw new Error('The location service returned invalid coordinates.');
+
+        safeStorage.set(WEATHER_DEVICE_LOCATION_KEY, coords);
+        safeStorage.set('org_weather_custom_loc', null);
+        sessionStorage.removeItem(WEATHER_CACHE_KEY);
+        weatherRequest = null;
+        await initWeatherWidget();
+        showToast('Location saved on this device.');
+      } catch (error) {
+        console.warn('Device location unavailable:', error);
+        showToast(error && error.code === 1
+          ? 'Location is blocked. Allow it in your browser settings, then try again.'
+          : 'Could not get your location. Please try again.', 3000, 'error');
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = normalizeWeatherCoords(safeStorage.get(WEATHER_DEVICE_LOCATION_KEY, null))
+            ? 'Refresh my location'
+            : 'Use my location';
+        }
       }
     }
 
@@ -7219,6 +7450,11 @@
       const card = $('home-weather-card');
       if (!card) return;
       if (weatherRequest) return weatherRequest;
+      const customLocation = safeStorage.get('org_weather_custom_loc', null);
+      const customCoords = normalizeWeatherCoords(customLocation);
+      const savedDeviceCoords = normalizeWeatherCoords(safeStorage.get(WEATHER_DEVICE_LOCATION_KEY, null));
+      const locationAction = $('weather-location-action');
+      if (locationAction) locationAction.textContent = savedDeviceCoords ? 'Refresh my location' : 'Use my location';
       const location = $('home-weather-place');
       if (location) {
         location.style.cursor = 'pointer';
@@ -7240,42 +7476,18 @@
       }
       weatherRequest = (async () => {
         let coords;
-        try {
-          coords = await new Promise(resolve => {
-            if (!navigator.geolocation) return resolve(null);
-            let settled = false;
-            const finish = value => {
-              if (!settled) {
-                settled = true;
-                resolve(value);
-              }
-            };
-            const timeout = setTimeout(() => finish(null), 6000);
-            navigator.geolocation.getCurrentPosition(
-              result => { clearTimeout(timeout); finish({ lat: result.coords.latitude, lon: result.coords.longitude }); },
-              () => { clearTimeout(timeout); finish(null); },
-              { enableHighAccuracy: true, timeout: 6000, maximumAge: 600000 }
-            );
-          });
-        } catch (error) {
-          console.warn('Geolocation unavailable:', error);
-        }
         let placeInfo = null;
-        let customLocation = null;
-        try {
-          customLocation = JSON.parse(localStorage.getItem('org_weather_custom_loc') || 'null');
-        } catch (error) {
-          console.warn('Custom weather location unavailable:', error);
-        }
-        if (customLocation && Number.isFinite(Number(customLocation.lat)) && Number.isFinite(Number(customLocation.lon))) {
-          coords = { lat: Number(customLocation.lat), lon: Number(customLocation.lon) };
+        if (customCoords) {
+          coords = customCoords;
           placeInfo = { locality: customLocation.place, city: customLocation.place, principalSubdivision: customLocation.state };
-        } else if (!coords) {
+        } else if (savedDeviceCoords) {
+          coords = savedDeviceCoords;
+        } else {
           coords = { lat: WEATHER_FALLBACK.lat, lon: WEATHER_FALLBACK.lon };
           placeInfo = { locality: WEATHER_FALLBACK.place, city: WEATHER_FALLBACK.place, principalSubdivision: 'Victoria' };
         }
         const centralMelbourne = Math.abs(Number(coords.lat) - (-37.8136)) < 0.03 && Math.abs(Number(coords.lon) - 144.9631) < 0.03;
-        if (centralMelbourne && !customLocation) {
+        if (centralMelbourne && !customCoords) {
           coords = { lat: WEATHER_FALLBACK.lat, lon: WEATHER_FALLBACK.lon };
           placeInfo = { locality: WEATHER_FALLBACK.place, city: WEATHER_FALLBACK.place, principalSubdivision: 'Victoria' };
         }
@@ -7330,7 +7542,6 @@
       updRUI();
       updHUI();
       updGreet();
-      renderMiniAlert();
 
       const isIona = uData && (uData.s === "Iona College Geelong");
       const isOther = uData && (uData.s === "Other");
@@ -7432,7 +7643,7 @@
           hwList.innerHTML = allHw.map(hw => {
             const d = gDD(hw.date);
             let uClass = 'normal';
-            let badgeStyle = 'background: linear-gradient(135deg, #6366F1, #4F46E5); color: #FFFFFF; box-shadow: 0 2px 8px rgba(99,102,241,0.3);';
+            let badgeStyle = 'background: var(--input-bg); color: var(--text-secondary);';
             let badgeTxt = `In ${d} days`;
             if (d < 0) {
               uClass = 'overdue';
@@ -7444,7 +7655,7 @@
               badgeTxt = 'Due Today';
             } else if (d === 1) {
               uClass = 'due-soon';
-              badgeStyle = 'background: linear-gradient(135deg, #475569, #1D4ED8); color: #FFFFFF; box-shadow: 0 2px 8px rgba(59,130,246,0.35);';
+              badgeStyle = 'background: var(--pastel-pink-bg); color: var(--pastel-pink-ink); box-shadow: 0 2px 8px rgba(136,27,46,0.12);';
               badgeTxt = 'Due Tomorrow';
             }
             const stColor = stD[hw.subStatus] ? stD[hw.subStatus].h : 'var(--accent)';
@@ -7587,7 +7798,7 @@
         pG.style.display = 'flex';
         pG.innerHTML = attachments.map(item => item.kind === 'image'
           ? `<div class="photo-card cascade-item" style="animation-delay: 0.15s; background-image: url('${item.img}'); cursor: pointer;" onclick="openPhotoViewer('${item.img}')"><button class="del-photo" onclick="event.stopPropagation(); delPhoto('${item.id}')">×</button></div>`
-          : `<div class="subject-file-card cascade-item" onclick="downloadSubjectAttachment('${item.id}')"><div class="file-icon">${item.type === 'application/pdf' || String(item.name || '').toLowerCase().endsWith('.pdf') ? '📕' : '📄'}</div><div style="min-width:0; flex:1;"><div class="file-name">${escapeAiText(item.name)}</div><div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">Tap to download</div></div><button type="button" class="subject-file-view" onclick="event.stopPropagation(); downloadSubjectAttachment('${item.id}')">Download</button><button type="button" class="del-photo" onclick="event.stopPropagation(); delAttachment('${item.id}')">×</button></div>`
+          : `<div class="subject-file-card cascade-item" onclick="downloadSubjectAttachment('${item.id}')"><div class="file-icon"><i class="fa-solid ${item.type === 'application/pdf' || String(item.name || '').toLowerCase().endsWith('.pdf') ? 'fa-file-pdf' : 'fa-file-lines'}" aria-hidden="true"></i></div><div style="min-width:0; flex:1;"><div class="file-name">${escapeAiText(item.name)}</div><div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">Tap to download</div></div><button type="button" class="subject-file-view" onclick="event.stopPropagation(); downloadSubjectAttachment('${item.id}')">Download</button><button type="button" class="del-photo" onclick="event.stopPropagation(); delAttachment('${item.id}')">×</button></div>`
         ).join('');
       } else {
         pG.style.display = 'none';
@@ -7647,7 +7858,7 @@
             sub.photos.push({ id: Date.now().toString(), img: c.toDataURL('image/jpeg', 0.65) });
             sDat();
             renderDet(true);
-            showToast("Photo note saved & synced! 📷");
+            showToast("Photo note saved & synced!");
           }
           e.target.value = '';
         };
@@ -7674,14 +7885,17 @@
       if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
         frame.src = file.data;
         frame.style.display = 'block';
-      } else if (file.name.toLowerCase().endsWith('.docx') && window.mammoth) {
+      } else if (file.name.toLowerCase().endsWith('.docx')) {
         content.innerHTML = '<div style="color:var(--text-secondary);">Loading document...</div>';
         content.style.display = 'block';
-        fetch(file.data).then(response => response.arrayBuffer()).then(arrayBuffer =>
-          window.mammoth.convertToHtml({ arrayBuffer })
+        window.loadAppLibrary('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js', 'mammoth')
+          .then(mammoth => fetch(file.data).then(response => response.arrayBuffer()).then(arrayBuffer =>
+            mammoth.convertToHtml({ arrayBuffer })
+          )
         ).then(result => {
           content.innerHTML = result.value || '<p>This document has no readable text.</p>';
-        }).catch(() => {
+        }).catch(error => {
+          console.error('Word document preview failed:', error);
           content.innerHTML = '<p>This Word document could not be previewed here. Please download it to open it.</p>';
         });
       } else {
@@ -7696,7 +7910,7 @@
       const sub = getSub(cSubId);
       const file = sub && safeArr(sub.attachments).find(item => String(item.id) === String(id));
       if (!file || !file.data) {
-        showToast('This file is not available yet.');
+        showToast('This file is not available yet.', 3000, 'error');
         return;
       }
       downloadDataUri(file.data, file.name || 'school-tracker-file');
@@ -7789,7 +8003,7 @@
         outOf: String(outOf)
       });
       sDat();
-      showToast(`Grade recorded for ${subject.name}! 📊`);
+      showToast(`Grade recorded for ${subject.name}!`);
       pSnd('success');
       return true;
     }
@@ -7853,7 +8067,7 @@
         d.value = ''; dt.value = '';
         sDat();
         renderDet(true);
-        showToast("Homework added! 📝");
+        showToast("Homework added!");
       }
     }
 
@@ -7862,7 +8076,7 @@
       if (!t || !d) return;
       if (!t.value.trim() || !d.value) {
         pSnd('tick');
-        showToast("Please enter a task description and date.");
+        showToast("Please enter a task description and date.", 3000, 'error');
         (!t.value.trim() ? t : d).focus();
         return;
       }
@@ -7871,7 +8085,7 @@
       t.value = ''; d.value = '';
       sDat();
       renderHome(false);
-      showToast("Task added! 📌");
+      showToast("Task added!");
     }
 
     function saveNotes() {
@@ -7887,7 +8101,7 @@
       if (!n || !d) return;
       if (!n.value.trim() || !d.value) {
         pSnd('tick');
-        showToast("Please enter a deadline name and date.");
+        showToast("Please enter a deadline name and date.", 3000, 'error');
         (!n.value.trim() ? n : d).focus();
         return;
       }
@@ -7896,7 +8110,7 @@
       n.value = ''; d.value = '';
       sDat();
       renderHome(false);
-      showToast("Deadline added! 🎯");
+      showToast("Deadline added!");
     }
 
     function delDL(id) {
@@ -7936,7 +8150,7 @@
             $('timer-display').innerText = `25:00`;
             pSnd('success');
             addRSc();
-            showToast("Focus session complete! 🌟 Great job!");
+            showToast("Focus session complete! Great job!");
           }
         }, 1000);
       }
@@ -8459,8 +8673,10 @@
           numWrap.className = 'flex justify-center mb-0.5 shrink-0';
 
           const numBadge = document.createElement('span');
-          if (isToday) {
-            numBadge.className = 'w-7 h-7 rounded-full cal-accent-bg text-sm font-google font-bold flex items-center justify-center shadow-sm';
+          if (isSelected) {
+            numBadge.className = 'w-7 h-7 rounded-full cal-selected-circle text-sm font-google font-bold flex items-center justify-center shadow-sm';
+          } else if (isToday) {
+            numBadge.className = 'w-7 h-7 rounded-full cal-today-circle text-sm font-google font-bold flex items-center justify-center shadow-sm';
           } else {
             numBadge.className = `w-7 h-7 rounded-full text-sm font-google flex items-center justify-center ${
               inMonth ? 'cal-text-main font-medium' : 'cal-text-sub'
@@ -8523,8 +8739,6 @@
             let prefix = '';
             if (ev.type === 'task' || ev.type === 'homework') prefix = '✓ ';
             if (ev.type === 'deadline') prefix = '! ';
-            if (ev.type === 'birthday') prefix = '🎂 ';
-
             const displayTitle = getHwDisplayTitle(ev, cellDate);
 
             pill.innerHTML = showLabel
@@ -8589,6 +8803,7 @@
 
         cols.forEach(d => {
           const isToday = DateUtils.isToday(d);
+          const isSelected = DateUtils.isSameDay(d, STATE.selectedDate);
           const wk = d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
           const hasHw = EventEngine.getEventsForDay(d).some(e => e.type === 'homework');
 
@@ -8597,7 +8812,7 @@
           colHead.innerHTML = `
             <span class="text-xs font-google font-semibold ${isToday ? 'cal-accent-text' : 'cal-text-sub'}">${wk}</span>
             <span class="mt-0.5 w-9 h-9 rounded-full flex items-center justify-center text-base font-google font-bold ${
-              isToday ? 'cal-accent-bg shadow-sm' : 'cal-text-main'
+              isSelected ? 'cal-selected-circle shadow-sm' : (isToday ? 'cal-today-circle shadow-sm' : 'cal-text-main')
             }">${d.getDate()}</span>
           `;
           colHead.addEventListener('click', () => {
@@ -8642,7 +8857,7 @@
             pill.style.backgroundColor = pillColor;
             if (isSchool) pill.style.color = '#334155';
 
-            const prefix = ev.type === 'birthday' ? '🎂 ' : ((ev.type === 'task' || ev.type === 'homework') ? '✓ ' : (ev.type === 'deadline' ? '! ' : ''));
+            const prefix = (ev.type === 'task' || ev.type === 'homework') ? '✓ ' : (ev.type === 'deadline' ? '! ' : '');
             const displayTitle = getHwDisplayTitle(ev, d);
             pill.textContent = prefix + displayTitle;
             
@@ -8766,6 +8981,7 @@
           found = true;
 
           const isToday = DateUtils.isToday(d);
+          const isSelected = DateUtils.isSameDay(d, STATE.selectedDate);
           const hasHw = evs.some(e => e.type === 'homework');
           
           const row = document.createElement('div');
@@ -8776,7 +8992,7 @@
           left.innerHTML = `
             <span class="text-[11px] font-google font-semibold uppercase ${isToday ? 'cal-accent-text' : 'cal-text-sub'}">${d.toLocaleDateString('en-US', { weekday: 'short' })}</span>
             <span class="mt-0.5 w-8 h-8 rounded-full flex items-center justify-center text-sm font-google font-bold ${
-              isToday ? 'cal-accent-bg' : 'cal-text-main'
+              isSelected ? 'cal-selected-circle' : (isToday ? 'cal-today-circle' : 'cal-text-main')
             }">${d.getDate()}</span>
           `;
           row.appendChild(left);
@@ -8803,7 +9019,7 @@
               ? 'All day'
               : `${DateUtils.formatSheetTime(DateUtils.toInputTime(s))} – ${DateUtils.formatSheetTime(DateUtils.toInputTime(e))}`;
 
-            const prefix = ev.type === 'birthday' ? '🎂 ' : ((ev.type === 'task' || ev.type === 'homework') ? '✓ ' : (ev.type === 'deadline' ? '! ' : ''));
+            const prefix = (ev.type === 'task' || ev.type === 'homework') ? '✓ ' : (ev.type === 'deadline' ? '! ' : '');
             const displayTitle = getHwDisplayTitle(ev, d);
 
             card.innerHTML = `
@@ -9301,7 +9517,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `w-7 h-7 mx-auto rounded-full text-xs font-google flex items-center justify-center liquid-spring border-0 cursor-pointer ${
-            isToday ? 'cal-accent-bg font-bold' : (isSelected ? 'cal-active-pill font-bold' : 'cal-text-main cal-hover bg-transparent')
+            isSelected ? 'cal-selected-circle font-bold' : (isToday ? 'cal-today-circle font-bold' : 'cal-text-main cal-hover bg-transparent')
           }`;
           btn.textContent = day;
           btn.onclick = () => {
@@ -9877,7 +10093,7 @@
 
       App.renderAllSlides();
       renderDashboardCalendar();
-      showToast('School schedule generated! 🏫');
+      showToast('School schedule generated!');
     }
 
     function getCycleInfoForDate(targetDate) {
@@ -10079,7 +10295,7 @@
         renderDashboardCalendar();
         showToast(`Imported ${count} event${count === 1 ? '' : 's'}.`);
       } catch (e) {
-        showToast('Could not read .ics file.');
+        showToast('Could not read .ics file.', 3000, 'error');
       } finally {
         event.target.value = '';
       }
@@ -10087,7 +10303,7 @@
 
     function exportCalendarIcs() {
       if (!calendarEvents.length) {
-        showToast('No personal calendar events to export.');
+        showToast('No personal calendar events to export.', 3000, 'error');
         return;
       }
       const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//School Tracker//Calendar//EN'];
@@ -10270,7 +10486,7 @@
       const errorEl = document.getElementById('god-mode-error');
       if (statusEl && btn && pwInput) {
         if (isUnlocked) {
-          statusEl.innerText = '🟢 Currently: Unlocked Mode';
+          statusEl.innerText = 'Currently: Unlocked Mode';
           statusEl.style.color = 'var(--success)';
           btn.innerText = 'Lock';
           btn.style.background = 'linear-gradient(135deg, var(--critical), #DC2626)';
@@ -10307,7 +10523,7 @@
           clearGodModeError();
           checkGodMode();
           pSnd('success');
-          showToast("AI Unlocked: God Mode active ⚡");
+          showToast("AI Unlocked: God Mode active");
         } else {
           pSnd('tick');
           const errorEl = document.getElementById('god-mode-error');
@@ -10334,7 +10550,7 @@
       const file = e.target.files[0];
       if (!file) return;
       if (file.size > 6 * 1024 * 1024) {
-        showToast('Please choose a file smaller than 6 MB.');
+        showToast('Please choose a file smaller than 6 MB.', 3000, 'error');
         e.target.value = '';
         return;
       }
@@ -10357,7 +10573,7 @@
       const preview = document.getElementById('ai-file-preview');
       if (!preview) return;
       preview.innerHTML = currentAiFile
-        ? `<div class="ai-file-chip"><span>📄 ${escapeAiText(currentAiFile.name)}</span><button aria-label="Remove file" onclick="clearAiFile()">×</button></div>`
+        ? `<div class="ai-file-chip"><span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> ${escapeAiText(currentAiFile.name)}</span><button aria-label="Remove file" onclick="clearAiFile()">×</button></div>`
         : '';
     }
 
@@ -10460,7 +10676,7 @@
       aiChatHistory = [];
       safeStorage.set('org_ai_chat_hist', []);
       renderAiChat();
-      showToast("Started fresh study session ✨");
+      showToast("Started fresh study session");
     }
 
     function formatAiText(text) {
@@ -10503,7 +10719,7 @@
         let imgPart = typeof msg.content === 'object' && Array.isArray(msg.content) ? msg.content.find(c => c.type === 'image_url')?.image_url.url : null;
         const filePart = typeof msg.content === 'object' && Array.isArray(msg.content) ? msg.content.find(c => c.type === 'file')?.file : null;
         let imgHTML = imgPart ? `<img src="${imgPart}" style="max-width:100%; border-radius:8px; margin-bottom:8px; display:block;">` : '';
-        const fileHTML = filePart ? `<div class="ai-file-card">📄 <span>${escapeAiText(filePart.filename || 'Attached file')}</span></div>` : '';
+        const fileHTML = filePart ? `<div class="ai-file-card"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span>${escapeAiText(filePart.filename || 'Attached file')}</span></div>` : '';
         return `<div class="ai-msg ${msg.role}"><div class="ai-bubble">${imgHTML}${fileHTML}${formatAiText(textPart)}</div></div>`;
       }).join('');
       chatBox.innerHTML = initialGreeting + historyHTML;
@@ -10518,17 +10734,19 @@
     async function extractAiFileText(file) {
       const name = String(file.name || '').toLowerCase();
       const data = String(file.data || '');
-      if (name.endsWith('.docx') && window.mammoth) {
+      if (name.endsWith('.docx')) {
+        const mammoth = await window.loadAppLibrary('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js', 'mammoth');
         const response = await fetch(data);
-        const result = await window.mammoth.extractRawText({ arrayBuffer: await response.arrayBuffer() });
+        const result = await mammoth.extractRawText({ arrayBuffer: await response.arrayBuffer() });
         return result.value || '';
       }
-      if (name.endsWith('.pdf') && window.pdfjsLib) {
+      if (name.endsWith('.pdf')) {
+        const pdfjsLib = await window.loadAppLibrary('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'pdfjsLib');
         const encoded = data.split(',')[1] || '';
         const binary = atob(encoded);
         const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
         const pages = [];
         for (let pageNumber = 1; pageNumber <= Math.min(pdf.numPages, 20); pageNumber += 1) {
           const page = await pdf.getPage(pageNumber);
@@ -10643,7 +10861,7 @@
                 targetSubject.homework.push({ id: Date.now().toString(), text: actionObj.task || "New Task via AI", date: actionObj.date || new Date().toISOString().split('T')[0] });
                 sDat();
                 pSnd('success');
-                showToast(`AI created homework for ${targetSubject.name}! 📚`);
+                showToast(`AI created homework for ${targetSubject.name}!`);
                 actionHandled = true;
               }
             } else if (actionObj.action === "add_grade" && actionObj.subject) {
@@ -10698,7 +10916,7 @@
     </button>
     <div id="install-title" class="install-prompt-title">Install School Tracker</div>
     <div id="install-text" class="install-prompt-text"></div>
-    <div id="install-arrow" style="font-size: 42px; line-height: 1; display: none; margin: 8px auto 0;">👇</div>
+    <div id="install-arrow" style="font-size: 42px; line-height: 1; display: none; margin: 8px auto 0;"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></div>
     <button id="android-install-btn" class="add-btn install-prompt-action" style="display: none;">Install Now</button>
   </div>
 
@@ -10848,7 +11066,7 @@
       const params = new URLSearchParams(window.location.search);
       const errorParam = params.get('error');
       if (errorParam) {
-        showToast('Spotify login error: ' + errorParam);
+        showToast('Spotify login error: ' + errorParam, 3000, 'error');
         window.history.replaceState({}, document.title, window.location.pathname);
         return;
       }
@@ -10859,7 +11077,7 @@
       const codeVerifier = localStorage.getItem('sp_code_verifier');
       window.history.replaceState({}, document.title, window.location.pathname);
       if (!codeVerifier) {
-        showToast('Login session expired. Tap Connect again.');
+        showToast('Login session expired. Tap Connect again.', 3000, 'error');
         return;
       }
 
@@ -10878,7 +11096,7 @@
         const data = await res.json();
 
         if (data.error) {
-          showToast('Spotify: ' + (data.error_description || data.error));
+          showToast('Spotify: ' + (data.error_description || data.error), 3000, 'error');
           return;
         }
 
@@ -10891,7 +11109,7 @@
         }
       } catch (e) {
         console.warn('Spotify authentication failed:', e);
-        showToast('Connection failed. Please check your network.');
+        showToast('Connection failed. Please check your network.', 3000, 'error');
       }
     }
 
@@ -11057,6 +11275,10 @@
 
       if (window.Spotify) {
         initInAppSpotifyPlayer();
+      } else {
+        window.loadAppLibrary('https://sdk.scdn.co/spotify-player.js', 'Spotify')
+          .then(() => initInAppSpotifyPlayer())
+          .catch(error => console.error('Spotify playback SDK failed to load:', error));
       }
 
       refreshSpotifyState();
@@ -11375,7 +11597,7 @@
 
     async function toggleLikeCurrentTrack() {
       if (!spCurrentTrackId) {
-        showToast('No track playing to like.');
+        showToast('No track playing to like.', 3000, 'error');
         return;
       }
       pSnd('pop');
@@ -11400,7 +11622,7 @@
         if (res.status === 401 || res.status === 403) {
           spCurrentTrackLiked = !willLike;
           updateLikeButtonUI();
-          showToast('Permission missing. Tap Disconnect, then Connect again.');
+          showToast('Permission missing. Tap Disconnect, then Connect again.', 3000, 'error');
           return;
         }
 
@@ -11414,7 +11636,7 @@
         console.warn('Like toggle error:', e);
         spCurrentTrackLiked = !willLike;
         updateLikeButtonUI();
-        showToast('Failed to update Liked Songs. Try reconnecting Spotify.');
+        showToast('Failed to update Liked Songs. Try reconnecting Spotify.', 3000, 'error');
       }
     }
 
@@ -11713,13 +11935,13 @@
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.status === 403) {
-          showToast('Please click Disconnect and Connect Spotify again to enable Liked Songs.');
+          showToast('Please click Disconnect and Connect Spotify again to enable Liked Songs.', 3000, 'error');
           return;
         }
         const data = await res.json();
         const uris = (data.items || []).map(item => item.track?.uri).filter(Boolean);
         if (!uris.length) {
-          showToast('No liked songs found in your library.');
+          showToast('No liked songs found in your library.', 3000, 'error');
           return;
         }
 
@@ -11739,7 +11961,7 @@
         $('sp-play-toggle').innerHTML = '<i class="fa-solid fa-pause" style="font-size:20px;"></i>';
         setTimeout(() => refreshSpotifyState(true), 1500);
       } catch (e) {
-        showToast('Could not start Liked Songs.');
+        showToast('Could not start Liked Songs.', 3000, 'error');
       }
     }
 
@@ -11749,7 +11971,7 @@
       pSnd('pop');
       const token = await getValidSpotifyToken();
       if (!token) {
-        showToast("Spotify session expired. Please disconnect and reconnect.");
+        showToast("Spotify session expired. Please disconnect and reconnect.", 3000, 'error');
         return;
       }
       const resultsContainer = $('sp-search-results');
@@ -11950,9 +12172,10 @@
         const overflowOptions = MOBILE_NAV_OPTIONS.filter(opt => !selectedKeys.includes(opt.key));
         moreGrid.innerHTML = overflowOptions.map(opt => {
           const bg = opt.key === 'spotify' ? 'background:linear-gradient(135deg,#1DB954,#15883e);' : '';
+          const iconClass = opt.key === 'spotify' ? 'fa-brands fa-spotify' : `fa-solid ${opt.icon}`;
           return `
             <button type="button" class="mobile-grid-item" onclick="closeMobileSheet('mobile-more-modal'); triggerMobileOverflow('${opt.key}')">
-              <div class="mobile-grid-icon" style="${bg}"><i class="fa-solid ${opt.icon}"></i></div>
+              <div class="mobile-grid-icon" style="${bg}"><i class="${iconClass}"></i></div>
               <span>${opt.label === 'Quick Add (+)' ? 'Add' : opt.label}</span>
             </button>`;
         }).join('');
@@ -11988,14 +12211,14 @@
       if (selected.includes(key)) {
         if (selected.length <= 1) {
           pSnd('tick');
-          showToast('Keep at least 1 tab selected.');
+          showToast('Keep at least 1 tab selected.', 3000, 'error');
           return;
         }
         selected = selected.filter(k => k !== key);
       } else {
         if (selected.length >= 4) {
           pSnd('tick');
-          showToast('Maximum 4 tabs allowed (More menu stays in the 5th slot).');
+          showToast('Maximum 4 tabs allowed (More menu stays in the 5th slot).', 3000, 'error');
           return;
         }
         selected.push(key);
@@ -12024,6 +12247,8 @@
       pSnd('pop');
       const modal = $(modalId);
       if (!modal) return;
+      clearTimeout(modal._hideTimeout);
+      modal._hideTimeout = null;
       modal.style.display = 'flex';
       requestAnimationFrame(() => modal.classList.add('visible'));
     }
@@ -12032,7 +12257,11 @@
       const modal = $(modalId);
       if (!modal) return;
       modal.classList.remove('visible');
-      setTimeout(() => { modal.style.display = 'none'; }, 220);
+      clearTimeout(modal._hideTimeout);
+      modal._hideTimeout = setTimeout(() => {
+        modal.style.display = 'none';
+        modal._hideTimeout = null;
+      }, 220);
 
       // Restore the active pill to the screen currently visible behind the popup
       const activeScreen = document.querySelector('.screen.active');
@@ -12044,6 +12273,15 @@
         }
       }
     }
+
+    document.addEventListener('click', event => {
+      const menu = $('mobile-more-modal');
+      if (!menu || !menu.classList.contains('visible')) return;
+      const menuCard = menu.querySelector('.mobile-sheet-card');
+      if (menuCard && menuCard.contains(event.target)) return;
+      if (event.target instanceof Element && event.target.closest('.nav-item[data-nav-key="more"]')) return;
+      closeMobileSheet('mobile-more-modal');
+    }, true);
 
     function resetMobileAddSheet() {
       const opts = $('mobile-add-options');
@@ -12081,16 +12319,16 @@
       const date = $('mob-create-date')?.value;
       if (!text || !date) {
         pSnd('tick');
-        showToast('Please enter both a description and a date.');
+        showToast('Please enter both a description and a date.', 3000, 'error');
         return;
       }
       pSnd('pop');
       if (mobileCreateType === 'deadline') {
         dlData.push({ id: Date.now().toString(), name: text, date });
-        showToast('Deadline added! 🎯');
+        showToast('Deadline added!');
       } else {
         gNotes.push({ id: Date.now().toString(), text, date });
-        showToast('Task added! 📌');
+        showToast('Task added!');
       }
       sDat();
       pSnd('success');
@@ -12332,7 +12570,7 @@
 
       // Render dropdown items
       if (notifications.length === 0) {
-        dropdown.innerHTML = `<div style="padding: 16px 12px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-secondary);">🎉 No new notifications!</div>`;
+        dropdown.innerHTML = `<div style="padding: 16px 12px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-secondary);">No new notifications!</div>`;
       } else {
         dropdown.innerHTML = `
           <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-secondary); padding: 4px 6px 2px;">
@@ -12366,6 +12604,22 @@
         pSnd('pop');
         renderAppNotifications();
         dropdown.style.display = 'flex';
+        const trigger = e && e.currentTarget;
+        if (trigger && typeof dropdown.animate === 'function') {
+          const panelRect = dropdown.getBoundingClientRect();
+          const triggerRect = trigger.getBoundingClientRect();
+          const deltaX = triggerRect.left + triggerRect.width / 2 - (panelRect.left + panelRect.width / 2);
+          const deltaY = triggerRect.top + triggerRect.height / 2 - (panelRect.top + panelRect.height / 2);
+          const popAnimation = dropdown.animate([
+            {
+              opacity: 0,
+              transform: `translate(${deltaX}px, ${deltaY}px) translateX(-50%) scale(0.08)`,
+              transformOrigin: 'center center'
+            },
+            { opacity: 1, transform: 'translateX(-50%) scale(1)', transformOrigin: 'center center' }
+          ], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+          popAnimation.onfinish = () => popAnimation.cancel();
+        }
       }
     }
 
