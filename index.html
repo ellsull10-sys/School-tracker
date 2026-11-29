@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="en" style="background-color: #000000;">
 <head>
@@ -2051,6 +2054,186 @@
       color: #FFFFFF;
     }
   </style>
+<style id="ui-redesign">
+/* =========================================================
+   UI REDESIGN: tokens, bento desktop, phone layout, motion
+   To undo everything: delete this whole <style id="ui-redesign"> block
+   ========================================================= */
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  --ui-ease:cubic-bezier(.22,1,.36,1);
+  --ui-spring:cubic-bezier(.34,1.56,.64,1);
+  --bg-base:#EDEFF6;
+  --card-bg:#FFFFFF;
+  --card-border:rgba(20,24,40,.06);
+  --card-shadow:0 1px 2px rgba(20,24,40,.04),0 14px 32px -14px rgba(20,24,40,.16);
+  --input-bg:#F2F3F9;
+  --text-primary:#14161F;
+  --text-secondary:#6A6E80;
+  --ui-rail:#14151B;
+  --tint-lilac:#E8E3FF; --tint-sky:#DAEBFF; --tint-peach:#FFE8D8; --tint-mint:#D8F3E5;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg-base:#0C0D11;
+    --card-bg:#16171E;
+    --card-border:rgba(255,255,255,.06);
+    --card-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.7);
+    --input-bg:#20222B;
+    --text-primary:#F3F4F8;
+    --text-secondary:#9A9DB0;
+    --ui-rail:#0A0A0D;
+    --tint-lilac:#2B2650; --tint-sky:#1E3150; --tint-peach:#3A2A22; --tint-mint:#1F3A2E;
+  }
+}
+/* stop the old per-card white/black overrides */
+#home-ring-card,#dashboard-calendar-card,#calendar-screen{--card-bg:inherit}
+
+/* ---------- 2. BASE ---------- */
+html:not(.bg-active):not(.bg-placeholder){background-color:var(--bg-base)}
+html body.app-ready:not(.bg-active):not(.bg-placeholder){
+  background-color:var(--bg-base);
+  background-image:radial-gradient(900px 520px at 10% -8%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%);
+  background-repeat:no-repeat;background-attachment:fixed;background-size:100% 100%;
+}
+html body:not(.bg-active) #home-screen .top-bar h1{color:var(--text-primary);font-weight:800}
+html body:not(.bg-active) .app-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+html body :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+
+/* ---------- 3. CARDS ---------- */
+html body .app-card{border-radius:24px;border:1px solid var(--card-border)}
+html body .widget,html body .health-bar-container,html body #home-weather-card,
+html body #dashboard-calendar-card,html body .timer-card,html body .auth-panel{border-radius:28px}
+html body .card,html body .list-item,html body .status-row,html body .current-hw-card{border-radius:20px}
+#home-simon-card{border-radius:28px !important}
+body:not(.bg-active) #home-ring-card{background:var(--tint-lilac)}
+body:not(.bg-active) #home-health-card{background:var(--tint-sky)}
+#home-health-card .health-bar{background:color-mix(in srgb,var(--card-bg) 60%,transparent)}
+.circle-bg,.timer-circle-bg{stroke:color-mix(in srgb,var(--text-primary) 12%,transparent)}
+.calendar-dashboard-upcoming-empty,.dashboard-calendar-upcoming-empty{
+  padding:18px 14px;border:1.5px dashed color-mix(in srgb,var(--text-secondary) 35%,transparent);
+  border-radius:18px;text-align:center;font-size:13px;font-weight:600;color:var(--text-secondary);margin-top:6px}
+
+/* ---------- 4. BUTTONS + INPUTS ---------- */
+html body button.add-btn{border-radius:999px;min-height:46px;padding:0 22px;font-weight:700}
+html body .back-btn{border-radius:999px}
+html body .btn-grey,html body .icon-btn{border-radius:999px !important}
+html body .btn-grey{background:color-mix(in srgb,var(--text-primary) 7%,transparent) !important}
+html body #home-screen .top-bar .icon-btn.btn-grey{background:var(--card-bg) !important;box-shadow:var(--card-shadow) !important}
+html body #home-screen .top-bar .profile-avatar-mini{background-color:var(--card-bg) !important;box-shadow:var(--card-shadow)}
+html body input[type="text"],html body input[type="date"],html body input[type="number"],
+html body input[type="password"],html body input[type="email"],html body textarea,html body select{
+  border-radius:16px;border:1px solid transparent;
+  transition:background-color .2s ease,border-color .2s ease,box-shadow .25s var(--ui-ease)}
+html body input:focus:not(:disabled),html body textarea:focus,html body select:focus{
+  border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);background:var(--input-bg)}
+
+/* ---------- 5. MOTION (shared) ---------- */
+@keyframes cascadeIn{from{opacity:0;transform:translate3d(0,24px,0) scale(.95)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes uiPop{from{opacity:0;transform:scale(.92) translate3d(0,8px,0)}to{opacity:1;transform:none}}
+@keyframes uiGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.health-segment{transform-origin:left center;animation:uiGrow .6s var(--ui-ease) both}
+#app-dialog-modal.visible>.app-card,#global-search-modal.visible>.gs-card{animation:uiPop .38s var(--ui-spring) both}
+#notif-dropdown[style*="display: flex"],#ai-history-dropdown[style*="display: flex"]{animation:uiPop .24s var(--ui-ease) both;transform-origin:top right}
+#app-toast{border-radius:999px;transition:transform .45s var(--ui-spring),opacity .25s ease}
+.mobile-sheet-card{border-radius:30px 30px 26px 26px;transition:transform .42s var(--ui-spring)}
+.mobile-sheet-card::before{content:'';align-self:center;width:38px;height:5px;border-radius:99px;
+  background:color-mix(in srgb,var(--text-primary) 18%,transparent);margin:-4px 0 4px}
+.mobile-grid-item,.gs-item,.nav-custom-chip{transition:transform .2s var(--ui-spring),background .2s ease}
+
+/* ---------- 6. DESKTOP / BENTO (850px and up) ---------- */
+@media (min-width:850px){
+  @keyframes screenSlideIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.992)}to{opacity:1;transform:none}}
+  *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text-secondary) 40%,transparent) transparent}
+
+  /* dark icon rail */
+  html body .bottom-nav{background:var(--ui-rail);border:1px solid rgba(255,255,255,.07);
+    box-shadow:0 24px 60px -18px rgba(0,0,0,.55);backdrop-filter:none;-webkit-backdrop-filter:none}
+  html body .bottom-nav .nav-item:not(.active){color:#A3A5B4}
+  html body .bottom-nav .nav-item:not(.active):hover{background:rgba(255,255,255,.09);color:#fff}
+  html body .bottom-nav .nav-item:hover svg{transform:scale(1.15)}
+  html body .bottom-nav.is-scrubbing .nav-item.active{color:#A3A5B4 !important}
+  html body .bottom-nav.is-scrubbing .nav-item.scrub-target{color:#fff !important}
+
+  /* header */
+  html body #home-screen .top-bar{margin-bottom:28px}
+  html body #home-screen h1{font-size:44px;letter-spacing:-1.2px}
+
+  /* roomier bento grid */
+  html body .home-layout{gap:24px}
+  html body #home-screen .dashboard-grid{gap:16px}
+  html body #home-screen .widget{min-height:150px;padding:22px}
+  html body #home-screen .current-hw-card{border-radius:24px}
+  #detail-screen{max-width:1060px}
+
+  /* calendar becomes a rounded panel */
+  html body #calendar-screen.active{inset:16px 16px 16px 112px;height:auto;border-radius:32px;
+    border:1px solid var(--card-border);box-shadow:var(--card-shadow)}
+  html body #calendar-screen.active #cal-app-shell{border-left:0;border-radius:32px}
+
+  /* sheets centred on desktop */
+  .mobile-sheet-backdrop{align-items:center}
+}
+@media (min-width:1300px){
+  html body .home-layout{grid-template-columns:minmax(340px,440px) minmax(0,1fr)}
+}
+@media (hover:hover) and (pointer:fine){
+  html body button.add-btn:hover,html body .icon-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  html body button.add-btn:active,html body .icon-btn:active{transform:scale(.94);filter:none}
+  html body .deadline-card,html body .mobile-grid-item,html body .gs-item{transition:transform .3s var(--ui-spring)}
+  html body .deadline-card:hover,html body .mobile-grid-item:hover,html body .gs-item:hover{transform:translateY(-4px)}
+}
+
+/* ---------- 7. PHONE (under 850px) ---------- */
+@media (max-width:849px){
+  @keyframes screenSlideIn{from{opacity:0;transform:translate3d(26px,0,0)}to{opacity:1;transform:none}}
+
+  /* soft accent-tinted header instead of the purple gradient */
+  html body.app-ready:not(.bg-active):not(.bg-placeholder){
+    background-image:linear-gradient(180deg,color-mix(in srgb,var(--accent) 20%,var(--bg-base)) 0,var(--bg-base) 340px);
+    background-size:100% 100%;background-attachment:scroll}
+
+  /* header: keep bell + avatar, Search and Groups live in the More menu */
+  html body #home-screen .top-bar [aria-label="Study Groups"],
+  html body #home-screen .top-bar [aria-label="Search"]{display:none}
+  html body #home-screen h2{font-size:20px;margin-top:28px}
+
+  /* glass bottom bar */
+  html body .bottom-nav{background:color-mix(in srgb,var(--card-bg) 78%,transparent);
+    border-color:var(--card-border);padding:7px;gap:4px}
+
+  /* widgets */
+  html body #home-screen .widget{min-height:128px;padding:18px}
+  html body #home-screen .circular-chart{width:56px;height:56px}
+  html body #home-screen .ring-text{font-size:26px}
+  html body .timetable-card{flex:0 0 150px;padding:16px;min-height:112px}
+  html body .deadline-card{flex:0 0 150px;border-radius:24px}
+
+  /* subject rows: bigger tap targets */
+  html body .card{padding:14px 16px;min-height:64px;gap:14px}
+  html body .box{width:22px;height:22px;border-radius:7px}
+
+  /* forms: stack inputs, 16px text, 50px high */
+  html body .input-group{flex-wrap:wrap}
+  html body .input-group>input:first-child{flex:1 1 100% !important}
+  html body .input-group>input:not(:first-child){flex:1 1 calc(50% - 4px) !important}
+  html body .input-group>button{flex:1 1 calc(50% - 4px);min-height:50px}
+  html body .input-group>input,html body .input-group>select,html body .full-w-input{font-size:16px;min-height:50px}
+
+  /* AI tutor + calendar fit the real phone viewport */
+  #ai-screen.active{height:100dvh}
+  #ai-chat-history{border-radius:26px}
+  html body #calendar-screen.active{background:var(--bg-base)}
+}
+
+/* ---------- 8. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
 </head>
 <body>
   <div id="rotate-lock">
@@ -13300,6 +13483,18 @@
     };
 
     handleSpotifyCallback();
+
+/* ===== UI redesign: default accent ===== */
+(function () {
+  const A1 = '#6D5EF5', A2 = '#2E22A8';
+  if (!appSet.themeType && !appSet.gradColor1) { appSet.gradColor1 = A1; appSet.gradColor2 = A2; }
+  resetThemeColor = function () {
+    pSnd('tick');
+    appSet.themeType = 'gradient'; appSet.gradColor1 = A1; appSet.gradColor2 = A2;
+    appSet.gradDir = '135deg'; appSet.solidColor = '#1E3A8A';
+    appSetApply(); saveAppSettings(); showToast('Theme reset to default');
+  };
+})();
   </script>
 </body>
 </html>
