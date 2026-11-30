@@ -6515,12 +6515,12 @@
         g.connect(aCtx.destination);
         if (t === 'tick') {
           o.type = 'sine';
-          o.frequency.setValueAtTime(800, n);
-          o.frequency.exponentialRampToValueAtTime(1400, n + .08);
-          g.gain.setValueAtTime(.12, n);
-          g.gain.exponentialRampToValueAtTime(.01, n + .08);
+          o.frequency.setValueAtTime(700, n);
+          o.frequency.exponentialRampToValueAtTime(1000, n + .06);
+          g.gain.setValueAtTime(.035, n);
+          g.gain.exponentialRampToValueAtTime(.003, n + .06);
           o.start(n);
-          o.stop(n + .08);
+          o.stop(n + .06);
         } else if (t === 'pop') {
           o.type = 'triangle';
           o.frequency.setValueAtTime(320, n);
