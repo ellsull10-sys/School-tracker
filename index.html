@@ -638,26 +638,24 @@
       gap: 10px;
       cursor: pointer;
       transition: transform 0.22s var(--spring-bounce);
-      border: 1px solid rgba(24, 24, 21, 0.06) !important;
-      box-shadow: 0 6px 18px rgba(24, 34, 28, 0.03) !important;
+      border: 1px solid var(--tt-status-color, rgba(24, 24, 21, 0.18)) !important;
+      background-color: #FFFFFF !important;
+      background-color: color-mix(in srgb, #FFFFFF 75%, var(--tt-status-color, #94A3B8)) !important;
+      color: #000000;
+      box-shadow: 0 6px 18px rgba(24, 34, 28, 0.12) !important;
     }
-    /* Cycle pastel card backgrounds just like the reference's Ongoing Projects cards */
-    #dynamic-timetable-section .timetable-card:nth-child(4n+1) { background-color: var(--pastel-amber-bg) !important; color: var(--pastel-amber-ink); }
-    #dynamic-timetable-section .timetable-card:nth-child(4n+2) { background-color: var(--pastel-blue-bg) !important; color: var(--pastel-blue-ink); }
-    #dynamic-timetable-section .timetable-card:nth-child(4n+3) { background-color: var(--pastel-pink-bg) !important; color: var(--pastel-pink-ink); }
-    #dynamic-timetable-section .timetable-card:nth-child(4n+4) { background-color: var(--pastel-mint-bg) !important; color: var(--pastel-mint-ink); }
     .timetable-card:active { transform: scale(0.95); }
     .tt-session {
       display: inline-block;
       width: max-content;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.65);
+      background: #808184;
       font-size: 11px;
-      color: var(--text-primary);
+      color: #FFFFFF;
       font-weight: 700;
     }
-    .tt-subject { font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--text-primary); }
+    .tt-subject { font-size: 17px; font-weight: 800; line-height: 1.25; color: #000000; }
 
     .schedule-cycle-label {
       padding: 6px 14px;
@@ -1160,6 +1158,14 @@
       .health-bar-container { padding: 14px 16px; margin-bottom: 12px; }
       #home-weather-card { padding: 14px 16px; margin-bottom: 12px; min-height: 92px; }
       .weather-temp { font-size: 28px; }
+      #dynamic-timetable-section .horizontal-scroll {
+        margin-left: -16px;
+        margin-right: -16px;
+        padding-left: 16px;
+        padding-right: 0;
+        scroll-padding-left: 16px;
+        overscroll-behavior-x: contain;
+      }
       .timetable-card { flex: 0 0 150px; padding: 15px; border-radius: 20px !important; }
       .deadline-card { flex: 0 0 142px; padding: 15px; border-radius: 20px; }
       #subjects-list .card { padding: 13px 14px; min-height: 54px; border-radius: 18px !important; }
@@ -7849,14 +7855,14 @@
               if (m && m.homework && m.homework.length > 0) {
                 const upc = [...m.homework].sort((x, y) => new Date(x.date) - new Date(y.date))[0];
                 const d = gDD(upc.date);
-                let sC = 'var(--text-secondary)';
+                let sC = 'rgba(0,0,0,0.72)';
                 let txt = `Homework task due in ${d} days`;
                 if (d < 0) { txt = 'Homework overdue!'; sC = 'var(--critical)'; }
                 else if (d === 0) { txt = 'Homework due today'; sC = 'var(--warning)'; }
                 else if (d === 1) { txt = 'Homework due in 1 day'; }
                 hwText = `<div style="font-size:11px; margin-top:6px; font-weight:600; color:${sC}; line-height:1.2;">${txt}</div>`;
               }
-              return `<div class="timetable-card app-card" data-tt-sub="${m?m.id:''}" style="background-color: ${m?stD[m.status].c:'var(--card-bg)'}; border-color: ${m?stD[m.status].h:'var(--card-border)'};" ${m?`onclick="openDet('${m.id}')"`:''}><div class="tt-session">${sLab[i]||`Session ${i+1}`}</div><div class="tt-subject">${cN}</div>${hwText}</div>`;
+              return `<div class="timetable-card app-card" data-tt-sub="${m?m.id:''}" style="--tt-status-color: ${m && stD[m.status] ? stD[m.status].h : 'var(--card-border)'};" ${m?`onclick="openDet('${m.id}')"`:''}><div class="tt-session">${sLab[i]||`Session ${i+1}`}</div><div class="tt-subject">${cN}</div>${hwText}</div>`;
             }).join('')}</div><div class="schedule-swipe-hint">Swipe or use the arrows to see all periods</div>`;
         }
       }
@@ -7991,11 +7997,11 @@
       const s = getSub(id);
       if (s) s.status = idx;
       sDat(); 
+      const timetableCards = $$(`.timetable-card[data-tt-sub="${id}"]`);
+      timetableCards.forEach(c => c.style.setProperty('--tt-status-color', stD[idx].h));
       if (!cSubId) {
         animRO(id);
-        $$(`.timetable-card[data-tt-sub="${id}"]`).forEach(c => {
-          c.style.backgroundColor = stD[idx].c;
-          c.style.borderColor = stD[idx].h;
+        timetableCards.forEach(c => {
           c.style.transform = 'scale(1.04)';
           setTimeout(() => c.style.transform = '', 200);
         });
